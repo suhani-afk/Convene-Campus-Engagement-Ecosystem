@@ -1,0 +1,8 @@
+src/generated
+node_modules
+.next
+.next-browser
+public
+data
+test-results
+playwright-report

@@ -1,0 +1,1130 @@
+{
+  "sqlite": {
+    "version": "3.51.2"
+  },
+  "integrity": [
+    {
+      "integrity_check": "ok"
+    }
+  ],
+  "foreignKeys": [],
+  "tables": [
+    {
+      "name": "colleges",
+      "type": "table",
+      "sql": "CREATE TABLE colleges(id TEXT PRIMARY KEY,name TEXT NOT NULL UNIQUE,city TEXT NOT NULL,is_demo INTEGER NOT NULL DEFAULT 1)",
+      "count": 8,
+      "sample": [
+        {
+          "id": "ad7140d9-2cc2-4134-8bae-6b90ba3dede2",
+          "name": "VIT Chennai",
+          "city": "Chennai",
+          "is_demo": 1
+        }
+      ],
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "city",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "is_demo",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "1",
+          "pk": 0
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "users",
+      "type": "table",
+      "sql": "CREATE TABLE users(id TEXT PRIMARY KEY,email TEXT NOT NULL UNIQUE,display_name TEXT NOT NULL,college_id TEXT REFERENCES colleges(id),department TEXT,study_year INTEGER CHECK(study_year BETWEEN 1 AND 6),avatar_url TEXT,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,is_demo INTEGER NOT NULL DEFAULT 1)",
+      "count": 250,
+      "sample": [
+        {
+          "id": "a92e5eee-f9a6-4640-906f-7b79b481e555",
+          "email": "demo.student001@example.test",
+          "display_name": "Kavya Bose",
+          "college_id": "3c8b3e5e-4534-4430-aeb3-db347161a1ad",
+          "department": "Mechanical",
+          "study_year": 3,
+          "avatar_url": null,
+          "created_at": "2026-10-14 17:15:32",
+          "is_demo": 1
+        }
+      ],
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "email",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "display_name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "college_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "department",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "study_year",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "avatar_url",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "CURRENT_TIMESTAMP",
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "is_demo",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "1",
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "colleges",
+          "from": "college_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "name": "user_roles",
+      "type": "table",
+      "sql": "CREATE TABLE user_roles(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,role TEXT NOT NULL CHECK(role IN ('student','organizer','admin')),PRIMARY KEY(user_id,role))",
+      "count": 287,
+      "sample": [
+        {
+          "user_id": "a92e5eee-f9a6-4640-906f-7b79b481e555",
+          "role": "student"
+        }
+      ],
+      "columns": [
+        {
+          "cid": 0,
+          "name": "user_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "role",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 2
+        }
+      ],
+      "foreignKeys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "user_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "CASCADE",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "name": "organizations",
+      "type": "table",
+      "sql": "CREATE TABLE organizations(id TEXT PRIMARY KEY,college_id TEXT NOT NULL REFERENCES colleges(id),name TEXT NOT NULL,category TEXT NOT NULL,description TEXT,is_approved INTEGER NOT NULL DEFAULT 0,is_demo INTEGER NOT NULL DEFAULT 1,UNIQUE(college_id,name))",
+      "count": 20,
+      "sample": [
+        {
+          "id": "ac444ea9-4d8b-4dfd-927f-25873c29c2bd",
+          "college_id": "ad7140d9-2cc2-4134-8bae-6b90ba3dede2",
+          "name": "Microsoft Innovations Club",
+          "category": "Entrepreneurship",
+          "description": "Fictional demonstration organization: Microsoft Innovations Club",
+          "is_approved": 1,
+          "is_demo": 1
+        }
+      ],
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "college_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "category",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "description",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "is_approved",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "is_demo",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "1",
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "colleges",
+          "from": "college_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "name": "organization_members",
+      "type": "table",
+      "sql": "CREATE TABLE organization_members(id TEXT PRIMARY KEY,organization_id TEXT NOT NULL REFERENCES organizations(id),user_id TEXT NOT NULL REFERENCES users(id),role TEXT NOT NULL CHECK(role IN ('owner','manager','editor','viewer')),joined_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(organization_id,user_id))",
+      "count": 80,
+      "sample": [
+        {
+          "id": "6d09c33a-d99c-404b-acd2-a1eea810819d",
+          "organization_id": "ac444ea9-4d8b-4dfd-927f-25873c29c2bd",
+          "user_id": "a92e5eee-f9a6-4640-906f-7b79b481e555",
+          "role": "owner",
+          "joined_at": "2026-10-14 17:15:32"
+        }
+      ],
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "organization_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "user_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "role",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "joined_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "CURRENT_TIMESTAMP",
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "user_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "organizations",
+          "from": "organization_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "name": "venues",
+      "type": "table",
+      "sql": "CREATE TABLE venues(id TEXT PRIMARY KEY,college_id TEXT NOT NULL REFERENCES colleges(id),name TEXT NOT NULL,location TEXT)",
+      "count": 16,
+      "sample": [
+        {
+          "id": "fa9f8aff-c9e8-427d-8e7b-a32b77c63244",
+          "college_id": "ad7140d9-2cc2-4134-8bae-6b90ba3dede2",
+          "name": "Main Auditorium",
+          "location": "Campus Block 1"
+        }
+      ],
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "college_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "location",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "colleges",
+          "from": "college_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "name": "events",
+      "type": "table",
+      "sql": "CREATE TABLE events(id TEXT PRIMARY KEY,organization_id TEXT NOT NULL REFERENCES organizations(id),venue_id TEXT REFERENCES venues(id),title TEXT NOT NULL,description TEXT NOT NULL,category TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN ('draft','published','cancelled','completed')),starts_at TEXT NOT NULL,ends_at TEXT NOT NULL,registration_opens_at TEXT NOT NULL,registration_closes_at TEXT NOT NULL,capacity INTEGER NOT NULL CHECK(capacity>0),poster_url TEXT,created_by TEXT NOT NULL REFERENCES users(id),created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, CHECK(ends_at>starts_at), CHECK(registration_closes_at>=registration_opens_at))",
+      "count": 60,
+      "sample": [
+        {
+          "id": "3265a716-0f58-4a50-b42c-de68e556757a",
+          "organization_id": "ac444ea9-4d8b-4dfd-927f-25873c29c2bd",
+          "venue_id": "fa9f8aff-c9e8-427d-8e7b-a32b77c63244",
+          "title": "AI Agent Buildathon 1",
+          "description": "Fictional demo event focused on ai agent buildathon.",
+          "category": "Hackathon",
+          "status": "cancelled",
+          "starts_at": "2026-06-16T10:00:00",
+          "ends_at": "2026-06-16T17:00:00",
+          "registration_opens_at": "2026-05-02T09:00:00",
+          "registration_closes_at": "2026-06-15T23:59:00",
+          "capacity": 120,
+          "poster_url": null,
+          "created_by": "a92e5eee-f9a6-4640-906f-7b79b481e555",
+          "created_at": "2026-10-14 17:15:32",
+          "updated_at": "2026-10-14 17:15:32"
+        }
+      ],
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "organization_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "venue_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "title",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "description",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "category",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "starts_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "ends_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "registration_opens_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "registration_closes_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "capacity",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "poster_url",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "created_by",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 14,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "CURRENT_TIMESTAMP",
+          "pk": 0
+        },
+        {
+          "cid": 15,
+          "name": "updated_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "CURRENT_TIMESTAMP",
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "created_by",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "venues",
+          "from": "venue_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 2,
+          "seq": 0,
+          "table": "organizations",
+          "from": "organization_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "name": "registrations",
+      "type": "table",
+      "sql": "CREATE TABLE registrations(id TEXT PRIMARY KEY,event_id TEXT NOT NULL REFERENCES events(id),user_id TEXT NOT NULL REFERENCES users(id),status TEXT NOT NULL CHECK(status IN ('confirmed','cancelled','waitlisted')),registered_at TEXT NOT NULL,UNIQUE(event_id,user_id))",
+      "count": 1250,
+      "sample": [
+        {
+          "id": "08b63079-7d9e-4085-873a-ffd80eb870e0",
+          "event_id": "01dca0c5-1ce6-41c8-90df-26de3dbf0a5c",
+          "user_id": "24f17119-07c9-4d9d-ae59-d348efa586f9",
+          "status": "confirmed",
+          "registered_at": "2026-09-12T10:00:00"
+        }
+      ],
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "event_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "user_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "registered_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "user_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "events",
+          "from": "event_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "name": "tickets",
+      "type": "table",
+      "sql": "CREATE TABLE tickets(id TEXT PRIMARY KEY,registration_id TEXT NOT NULL UNIQUE REFERENCES registrations(id),public_code TEXT NOT NULL UNIQUE,issued_at TEXT NOT NULL,revoked_at TEXT)",
+      "count": 1250,
+      "sample": [
+        {
+          "id": "b95c6865-de6a-44da-8170-9d49663ee508",
+          "registration_id": "08b63079-7d9e-4085-873a-ffd80eb870e0",
+          "public_code": "b8540161629547629cca34fb092507527898852d3e4841a09edbef8e8f8b1326",
+          "issued_at": "2026-09-12T10:00:00",
+          "revoked_at": null
+        }
+      ],
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "registration_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "public_code",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "issued_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "revoked_at",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "registrations",
+          "from": "registration_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "name": "attendance",
+      "type": "table",
+      "sql": "CREATE TABLE attendance(id TEXT PRIMARY KEY,ticket_id TEXT NOT NULL UNIQUE REFERENCES tickets(id),checked_in_at TEXT NOT NULL,checked_in_by TEXT NOT NULL REFERENCES users(id))",
+      "count": 500,
+      "sample": [
+        {
+          "id": "68bc78ee-8008-4291-bcc2-e597ef885042",
+          "ticket_id": "ee7a55bb-a693-4012-8420-a2c2bdafee67",
+          "checked_in_at": "2026-06-20T10:00:00",
+          "checked_in_by": "b0f2dd9d-d843-45a9-9fec-777e0e97cce4"
+        }
+      ],
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "ticket_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "checked_in_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "checked_in_by",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "checked_in_by",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "tickets",
+          "from": "ticket_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "name": "notifications",
+      "type": "table",
+      "sql": "CREATE TABLE notifications(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id),kind TEXT NOT NULL,title TEXT NOT NULL,body TEXT NOT NULL,is_read INTEGER NOT NULL DEFAULT 0 CHECK(is_read IN (0,1)),created_at TEXT NOT NULL)",
+      "count": 300,
+      "sample": [
+        {
+          "id": "b781106e-f8aa-4e19-ba6d-ad6468c48d54",
+          "user_id": "7481dbc7-1e83-45d8-aa2d-ef89b0661663",
+          "kind": "event_update",
+          "title": "Convene demo notification",
+          "body": "This is fictional demonstration content.",
+          "is_read": 1,
+          "created_at": "2026-07-31T17:15:32.496184"
+        }
+      ],
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "user_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "kind",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "title",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "body",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "is_read",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "user_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "name": "notification_preferences",
+      "type": "table",
+      "sql": "CREATE TABLE notification_preferences(user_id TEXT PRIMARY KEY REFERENCES users(id),in_app INTEGER NOT NULL DEFAULT 1,email_enabled INTEGER NOT NULL DEFAULT 1)",
+      "count": 250,
+      "sample": [
+        {
+          "user_id": "a92e5eee-f9a6-4640-906f-7b79b481e555",
+          "in_app": 1,
+          "email_enabled": 1
+        }
+      ],
+      "columns": [
+        {
+          "cid": 0,
+          "name": "user_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "in_app",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "1",
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "email_enabled",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "1",
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "user_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "name": "audit_logs",
+      "type": "table",
+      "sql": "CREATE TABLE audit_logs(id TEXT PRIMARY KEY,actor_id TEXT REFERENCES users(id),action TEXT NOT NULL,entity_type TEXT NOT NULL,entity_id TEXT,created_at TEXT NOT NULL,details TEXT)",
+      "count": 100,
+      "sample": [
+        {
+          "id": "a81cb648-1afb-4f8a-9eb0-9818b5fc4e8d",
+          "actor_id": "fde284cd-d0bb-4512-ba0e-b1afb0bd1a34",
+          "action": "demo.activity",
+          "entity_type": "event",
+          "entity_id": "2c4ce4d8-0c97-41f1-a672-e48185eb1916",
+          "created_at": "2026-08-22T17:15:32.498519",
+          "details": "Fictional audit example, not a real security event"
+        }
+      ],
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "actor_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "action",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "entity_type",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "entity_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "details",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreignKeys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "users",
+          "from": "actor_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ]
+    },
+    {
+      "name": "idx_events_status_start",
+      "type": "index",
+      "sql": "CREATE INDEX idx_events_status_start ON events(status,starts_at)"
+    },
+    {
+      "name": "idx_events_org",
+      "type": "index",
+      "sql": "CREATE INDEX idx_events_org ON events(organization_id)"
+    },
+    {
+      "name": "idx_reg_event_status",
+      "type": "index",
+      "sql": "CREATE INDEX idx_reg_event_status ON registrations(event_id,status)"
+    },
+    {
+      "name": "idx_reg_user",
+      "type": "index",
+      "sql": "CREATE INDEX idx_reg_user ON registrations(user_id)"
+    },
+    {
+      "name": "idx_members_user",
+      "type": "index",
+      "sql": "CREATE INDEX idx_members_user ON organization_members(user_id)"
+    },
+    {
+      "name": "idx_notifications_user",
+      "type": "index",
+      "sql": "CREATE INDEX idx_notifications_user ON notifications(user_id,created_at)"
+    },
+    {
+      "name": "event_registration_stats",
+      "type": "view",
+      "sql": "CREATE VIEW event_registration_stats AS SELECT e.id event_id,e.title,e.capacity,COUNT(CASE WHEN r.status='confirmed' THEN 1 END) confirmed_count,COUNT(CASE WHEN r.status='waitlisted' THEN 1 END) waitlisted_count FROM events e LEFT JOIN registrations r ON r.event_id=e.id GROUP BY e.id"
+    }
+  ],
+  "dates": [
+    {
+      "status": "cancelled",
+      "earliest": "2026-06-16T10:00:00",
+      "latest": "2027-01-30T10:00:00",
+      "count": 4
+    },
+    {
+      "status": "completed",
+      "earliest": "2026-06-20T10:00:00",
+      "latest": "2026-10-10T10:00:00",
+      "count": 26
+    },
+    {
+      "status": "draft",
+      "earliest": "2026-08-07T10:00:00",
+      "latest": "2027-01-10T10:00:00",
+      "count": 4
+    },
+    {
+      "status": "published",
+      "earliest": "2026-10-14T10:00:00",
+      "latest": "2027-02-07T10:00:00",
+      "count": 26
+    }
+  ],
+  "ticketIntegrity": {
+    "n": 0
+  }
+}

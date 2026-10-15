@@ -1,0 +1,286 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// Existing SQLite TEXT primary keys are explicitly mapped as required. Do not
+// replace these mappings with nullable IDs from an unreviewed introspection.
+model event_views {
+  user_id String
+  event_id String
+  viewed_at String
+  @@id([user_id,event_id])
+  @@index([user_id,viewed_at], map: "idx_event_views_user_time")
+}
+
+model attendance {
+  id            String @id
+  ticket_id     String  @unique(map: "sqlite_autoindex_attendance_2")
+  checked_in_at String
+  checked_in_by String
+  users         users   @relation(fields: [checked_in_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  tickets       tickets @relation(fields: [ticket_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model audit_logs {
+  id          String @id
+  actor_id    String?
+  action      String
+  entity_type String
+  entity_id   String?
+  created_at  String
+  details     String?
+  users       users?  @relation(fields: [actor_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([entity_type, entity_id, created_at], map: "idx_audit_entity")
+}
+
+model auth_accounts {
+  id                  String     @id
+  auth_user_id        String
+  provider            String
+  provider_account_id String
+  auth_users          auth_users @relation(fields: [auth_user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([provider, provider_account_id], map: "sqlite_autoindex_auth_accounts_2")
+}
+
+model auth_tokens {
+  token_hash   String     @id
+  auth_user_id String
+  kind         String
+  expires_at   Int
+  created_at   String     @default("CURRENT_TIMESTAMP")
+  auth_users   auth_users @relation(fields: [auth_user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([expires_at], map: "idx_auth_tokens_expiry")
+}
+
+model auth_users {
+  id              String          @id
+  profile_id      String          @unique(map: "sqlite_autoindex_auth_users_2")
+  email           String          @unique(map: "sqlite_autoindex_auth_users_3")
+  password_hash   String?
+  status          String          @default("active")
+  email_verified  String?
+  session_version Int             @default(0)
+  created_at      String          @default("CURRENT_TIMESTAMP")
+  auth_accounts   auth_accounts[]
+  auth_tokens     auth_tokens[]
+  users           users           @relation(fields: [profile_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  uploads         uploads[]
+}
+
+model colleges {
+  id            String         @id
+  name          String          @unique(map: "sqlite_autoindex_colleges_2")
+  city          String
+  is_demo       Int             @default(1)
+  organizations organizations[]
+  users         users[]
+  venues        venues[]       
+}
+
+model event_settings {
+  event_id     String  @id
+  visibility   String  @default("public")
+  moderation   String  @default("allowed")
+  requirements String  @default("")
+  department   String?
+  min_year     Int?
+  events       events  @relation(fields: [event_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model events {
+  id                     String         @id
+  organization_id        String
+  venue_id               String?
+  title                  String
+  description            String
+  category               String
+  status                 String
+  starts_at              String
+  ends_at                String
+  registration_opens_at  String
+  registration_closes_at String
+  capacity               Int
+  poster_url             String?
+  created_by             String
+  created_at             String          @default("CURRENT_TIMESTAMP")
+  updated_at             String          @default("CURRENT_TIMESTAMP")
+  event_settings         event_settings?
+  users                  users           @relation(fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  venues                 venues?         @relation(fields: [venue_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  organizations          organizations   @relation(fields: [organization_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  registrations          registrations[]
+  ticket_types           ticket_types?
+
+  @@index([venue_id], map: "idx_events_venue")
+  @@index([organization_id], map: "idx_events_org")
+  @@index([status, starts_at], map: "idx_events_status_start")
+}
+
+model member_permissions {
+  member_id            String
+  permission           String
+  allowed              Int
+  organization_members organization_members @relation(fields: [member_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([member_id, permission])
+}
+
+model notification_preferences {
+  user_id       String @id
+  in_app        Int     @default(1)
+  email_enabled Int     @default(1)
+  users         users?  @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model notifications {
+  id         String @id
+  user_id    String
+  kind       String
+  title      String
+  body       String
+  is_read    Int     @default(0)
+  created_at String
+  users      users   @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([user_id, created_at], map: "idx_notifications_user")
+}
+
+model organization_members {
+  id                 String              @id
+  organization_id    String
+  user_id            String
+  role               String
+  joined_at          String               @default("CURRENT_TIMESTAMP")
+  member_permissions member_permissions[]
+  users              users                @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  organizations      organizations        @relation(fields: [organization_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([organization_id, user_id], map: "sqlite_autoindex_organization_members_2")
+  @@index([user_id], map: "idx_members_user")
+}
+
+model organizations {
+  id                   String                @id
+  college_id           String
+  name                 String
+  category             String
+  description          String?
+  is_approved          Int                    @default(0)
+  is_demo              Int                    @default(1)
+  events               events[]              
+  organization_members organization_members[]
+  colleges             colleges               @relation(fields: [college_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([college_id, name], map: "sqlite_autoindex_organizations_2")
+}
+
+model rate_limits {
+  key       String @id
+  hits      Int
+  resets_at Int
+
+  @@index([resets_at], map: "idx_rate_limit_expiry")
+}
+
+model registrations {
+  id            String  @id
+  event_id      String
+  user_id       String
+  status        String
+  registered_at String
+  users         users    @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  events        events   @relation(fields: [event_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  tickets       tickets?
+
+  @@unique([event_id, user_id], map: "sqlite_autoindex_registrations_2")
+  @@index([user_id], map: "idx_reg_user")
+  @@index([event_id, status], map: "idx_reg_event_status")
+}
+
+model ticket_credentials {
+  ticket_id      String        @id
+  credential     String        @unique(map: "sqlite_autoindex_ticket_credentials_2")
+  ticket_type_id String?
+  ticket_types   ticket_types? @relation(fields: [ticket_type_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  tickets        tickets       @relation(fields: [ticket_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model ticket_types {
+  id                 String               @id
+  event_id           String               @unique(map: "sqlite_autoindex_ticket_types_2")
+  name               String               @default("General admission")
+  price              Int                  @default(0)
+  ticket_credentials ticket_credentials[]
+  events             events               @relation(fields: [event_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model tickets {
+  id                 String             @id
+  registration_id    String              @unique(map: "sqlite_autoindex_tickets_2")
+  public_code        String              @unique(map: "sqlite_autoindex_tickets_3")
+  issued_at          String
+  revoked_at         String?
+  attendance         attendance?
+  ticket_credentials ticket_credentials?
+  registrations      registrations       @relation(fields: [registration_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([registration_id], map: "idx_tickets_registration")
+}
+
+model uploads {
+  id         String     @id
+  owner_id   String
+  filename   String     @unique(map: "sqlite_autoindex_uploads_2")
+  mime_type  String
+  size       Int
+  created_at String     @default("CURRENT_TIMESTAMP")
+  auth_users auth_users @relation(fields: [owner_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model user_roles {
+  user_id String
+  role    String
+  users   users  @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([user_id, role])
+}
+
+model users {
+  id                       String                   @id
+  email                    String                    @unique(map: "sqlite_autoindex_users_2")
+  display_name             String
+  college_id               String?
+  department               String?
+  study_year               Int?
+  avatar_url               String?
+  created_at               String                    @default("CURRENT_TIMESTAMP")
+  is_demo                  Int                       @default(1)
+  attendance               attendance[]
+  audit_logs               audit_logs[]             
+  auth_users               auth_users?
+  events                   events[]                 
+  notification_preferences notification_preferences?
+  notifications            notifications[]          
+  organization_members     organization_members[]
+  registrations            registrations[]
+  user_roles               user_roles[]
+  colleges                 colleges?                 @relation(fields: [college_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model venues {
+  id         String  @id
+  college_id String
+  name       String
+  location   String?
+  events     events[]
+  colleges   colleges @relation(fields: [college_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+

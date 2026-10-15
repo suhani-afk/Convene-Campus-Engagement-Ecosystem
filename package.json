@@ -1,9 +1,16 @@
 {
   "name": "eventsphere",
   "version": "1.0.0",
-  "description": "EventSphere Docker Demo",
+  "description": "Convene campus engagement platform",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "setup": "npm --prefix app ci && npm --prefix app run setup",
+    "dev": "npm --prefix app run dev",
+    "build": "npm --prefix app run build",
+    "start": "npm --prefix app start",
+    "test": "npm --prefix app test",
+    "test:browser": "npm --prefix app run test:browser",
+    "typecheck": "npm --prefix app run typecheck",
+    "legacy:demo": "node index.js"
   }
 }

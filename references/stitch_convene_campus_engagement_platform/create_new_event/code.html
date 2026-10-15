@@ -1,0 +1,241 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Convene - Create Event</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fcf9f8",
+                        "on-tertiary-fixed-variant": "#5c4211",
+                        "on-background": "#1b1c1c",
+                        "surface-container": "#f0eded",
+                        "tertiary-container": "#573e0c",
+                        "tertiary": "#3d2900",
+                        "on-surface": "#1b1c1c",
+                        "on-secondary-fixed": "#1c1c17",
+                        "tertiary-fixed-dim": "#e6c184",
+                        "outline-variant": "#d7c1c6",
+                        "primary": "#531430",
+                        "on-primary-fixed-variant": "#742f4a",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#857277",
+                        "on-primary-container": "#ef95b3",
+                        "inverse-surface": "#303030",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e4e2e1",
+                        "secondary-fixed-dim": "#c9c6bf",
+                        "primary-fixed": "#ffd9e3",
+                        "on-tertiary-container": "#cdaa6e",
+                        "inverse-on-surface": "#f3f0f0",
+                        "surface-bright": "#fcf9f8",
+                        "inverse-primary": "#ffb0c9",
+                        "surface-tint": "#914662",
+                        "surface-container-low": "#f6f3f2",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e4e2e1",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary-fixed": "#271900",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#3d021e",
+                        "primary-container": "#6f2b46",
+                        "on-secondary-fixed-variant": "#484741",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#66645e",
+                        "secondary-container": "#e6e2da",
+                        "on-surface-variant": "#524347",
+                        "primary-fixed-dim": "#ffb0c9",
+                        "surface-container-high": "#eae7e7",
+                        "secondary-fixed": "#e6e2da",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#605e58",
+                        "error-container": "#ffdad6",
+                        "background": "#fcf9f8",
+                        "tertiary-fixed": "#ffdea9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xs": "4px",
+                        "xl": "40px",
+                        "container-max": "1280px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "xxl": "64px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "1.0", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col antialiased">
+<!-- TopNavBar (Linear/Transactional intent -> suppress navigation shell per JSON mandate, keeping only brand anchor if needed, but since it's a create form, a simplified top bar is appropriate) -->
+<header class="bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline flat no shadows docked full-width top-0 z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-20 px-lg">
+<div class="flex items-center gap-4">
+<a class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim tracking-tight" href="#">Convene</a>
+<span class="text-on-surface-variant font-body-sm text-body-sm px-2">|</span>
+<span class="text-on-surface-variant font-body-md text-body-md font-medium">Create Event</span>
+</div>
+<button class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary transition-colors cursor-pointer active:opacity-80 flex items-center gap-2">
+<span class="font-label-md text-label-md">Cancel</span>
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</header>
+<main class="flex-grow w-full max-w-3xl mx-auto px-margin-mobile md:px-lg py-xl flex flex-col gap-xl">
+<!-- Stepper -->
+<nav aria-label="Progress" class="w-full">
+<ol class="flex items-center justify-between w-full" role="list">
+<!-- Step 1: Basic Info (Active) -->
+<li class="relative pr-8 sm:pr-20">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="h-[2px] w-full bg-outline-variant"></div>
+</div>
+<a aria-current="step" class="relative flex h-8 w-8 items-center justify-center rounded-full bg-primary hover:bg-primary-container transition-colors ring-4 ring-surface" href="#">
+<span class="material-symbols-outlined text-on-primary text-[16px]">info</span>
+</a>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-max font-label-md text-label-md text-primary font-semibold">Basic Info</span>
+</li>
+<!-- Step 2: Logistics -->
+<li class="relative pr-8 sm:pr-20">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="h-[2px] w-full bg-surface-container-high"></div>
+</div>
+<a class="relative flex h-8 w-8 items-center justify-center rounded-full bg-surface-container-high hover:bg-surface-variant transition-colors ring-4 ring-surface border border-outline-variant" href="#">
+<span class="font-label-sm text-label-sm text-on-surface-variant">2</span>
+</a>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-max font-label-md text-label-md text-on-surface-variant">Logistics</span>
+</li>
+<!-- Step 3: Speakers & Schedule -->
+<li class="relative pr-8 sm:pr-20">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="h-[2px] w-full bg-surface-container-high"></div>
+</div>
+<a class="relative flex h-8 w-8 items-center justify-center rounded-full bg-surface-container-high hover:bg-surface-variant transition-colors ring-4 ring-surface border border-outline-variant" href="#">
+<span class="font-label-sm text-label-sm text-on-surface-variant">3</span>
+</a>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-max font-label-md text-label-md text-on-surface-variant">Speakers</span>
+</li>
+<!-- Step 4: Review -->
+<li class="relative">
+<a class="relative flex h-8 w-8 items-center justify-center rounded-full bg-surface-container-high hover:bg-surface-variant transition-colors ring-4 ring-surface border border-outline-variant" href="#">
+<span class="font-label-sm text-label-sm text-on-surface-variant">4</span>
+</a>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-max font-label-md text-label-md text-on-surface-variant">Review</span>
+</li>
+</ol>
+</nav>
+<!-- Form Container -->
+<div class="mt-8 bg-surface-container-lowest border border-surface-container-high rounded-xl p-lg md:p-xl shadow-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Basic Information</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-xl">Start by providing the essential details for your event. This information will be displayed on the event discovery page.</p>
+<form class="space-y-lg">
+<!-- Event Title -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-sm" for="event_title">Event Title *</label>
+<input class="block w-full rounded-lg border-outline-variant py-3 px-4 text-on-surface shadow-sm focus:border-tertiary-container focus:ring-tertiary-container sm:text-sm bg-surface-container-lowest transition-colors placeholder:text-on-surface-variant/50" id="event_title" name="event_title" placeholder="e.g., Annual Tech Symposium 2024" type="text">
+</div>
+<!-- Event Type & Category row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-sm" for="event_type">Event Type</label>
+<select class="block w-full rounded-lg border-outline-variant py-3 px-4 text-on-surface shadow-sm focus:border-tertiary-container focus:ring-tertiary-container sm:text-sm bg-surface-container-lowest appearance-none" id="event_type" name="event_type">
+<option>In-Person</option>
+<option>Virtual</option>
+<option>Hybrid</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-sm" for="category">Category</label>
+<select class="block w-full rounded-lg border-outline-variant py-3 px-4 text-on-surface shadow-sm focus:border-tertiary-container focus:ring-tertiary-container sm:text-sm bg-surface-container-lowest appearance-none" id="category" name="category">
+<option>Academic</option>
+<option>Social</option>
+<option>Workshop</option>
+<option>Conference</option>
+</select>
+</div>
+</div>
+<!-- Short Description -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-sm" for="short_description">Short Description</label>
+<textarea class="block w-full rounded-lg border-outline-variant py-3 px-4 text-on-surface shadow-sm focus:border-tertiary-container focus:ring-tertiary-container sm:text-sm bg-surface-container-lowest resize-none" id="short_description" name="short_description" placeholder="A brief summary of what attendees can expect..." rows="3"></textarea>
+<p class="mt-2 font-body-sm text-body-sm text-on-surface-variant text-right">0 / 250</p>
+</div>
+<!-- Cover Image Drag & Drop -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-sm">Event Cover Image</label>
+<div class="mt-2 flex justify-center rounded-xl border-2 border-dashed border-outline-variant px-6 py-10 hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="text-center">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors mb-4">add_photo_alternate</span>
+<div class="mt-4 flex font-body-sm text-body-sm leading-6 text-on-surface-variant justify-center">
+<label class="relative cursor-pointer rounded-md bg-transparent font-semibold text-primary focus-within:outline-none focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 hover:text-primary-container" for="file-upload">
+<span>Upload a file</span>
+<input class="sr-only" id="file-upload" name="file-upload" type="file">
+</label>
+<p class="pl-1">or drag and drop</p>
+</div>
+<p class="font-label-sm text-label-sm leading-5 text-on-surface-variant mt-2">PNG, JPG, GIF up to 10MB (1920x1080 recommended)</p>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="pt-lg flex items-center justify-between border-t border-surface-container-high mt-xl">
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary px-4 py-2 transition-colors" type="button">
+                        Save Draft
+                    </button>
+<button class="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 font-label-md text-label-md text-on-primary shadow-sm hover:bg-primary-container hover:shadow-md transition-all active:scale-[0.98]" type="button">
+                        Next Step
+                        <span class="material-symbols-outlined text-[18px] ml-2">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+
+</body></html>

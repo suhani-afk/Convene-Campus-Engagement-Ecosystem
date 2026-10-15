@@ -1,0 +1,248 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Registration Confirmation - Convene</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#FCFBF8",
+                        "surface": "#FCFBF8",
+                        "surface-bright": "#F8F4EC",
+                        "surface-container-lowest": "#F8F4EC",
+                        "surface-container-low": "#f1ebe1",
+                        "surface-container": "#F8F4EC",
+                        "surface-container-high": "#e6ded0",
+                        "surface-container-highest": "#dcd6c8",
+                        "primary": "#6F2B46",
+                        "primary-container": "#6F2B46",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#ffffff",
+                        "secondary": "#C9A66B",
+                        "secondary-container": "#C9A66B",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#2B2B2B",
+                        "on-surface": "#2B2B2B",
+                        "on-surface-variant": "#4b4b4b",
+                        "on-background": "#2B2B2B",
+                        "outline": "#a39c8f",
+                        "outline-variant": "#dcd6c8",
+                        "surface-variant": "#dcd6c8",
+                        "surface-tint": "#5c233a",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2B2B2B",
+                        "inverse-on-surface": "#FCFBF8",
+                        "inverse-primary": "#C9A66B"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "xxl": "48px",
+                        "sm": "8px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .ticket-cutout-left {
+            position: absolute;
+            left: -16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #f8f9ff;
+            box-shadow: inset -4px 0 8px rgba(31, 41, 55, 0.04);
+            z-index: 10;
+        }
+
+        .ticket-cutout-right {
+            position: absolute;
+            right: -16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #f8f9ff;
+            box-shadow: inset 4px 0 8px rgba(31, 41, 55, 0.04);
+            z-index: 10;
+        }
+
+        .ticket-dashed-line {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            top: 50%;
+            border-top: 2px dashed #E8EAED;
+            z-index: 1;
+        }
+        
+        .qr-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #f4f6f8 100%);
+        }
+        
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-entrance {
+            animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        .delay-100 { animation-delay: 100ms; opacity: 0; }
+        .delay-200 { animation-delay: 200ms; opacity: 0; }
+        .delay-300 { animation-delay: 300ms; opacity: 0; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen relative font-body-md text-body-md antialiased flex flex-col items-center justify-center p-gutter">
+<!-- Background Image / Canvas (Blurred to simulate overlay) -->
+<div class="fixed inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center absolute inset-0" data-alt="A grand, modern university auditorium interior, empty before a lecture. High-key lighting, minimalist aesthetic with warm wood accents and pristine white walls. The style is editorial and sophisticated, evoking a calm, premium academic environment. Soft depth of field." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCC4E9LoGZxHnRv7dtOvsphpLrNQTT9ROGRftXm9AMUOPvEdNacXytrRmayujUCtWpbtLlKK-mLiuyEg7qZTayFAxmukXjJTauMA79AmKwPrx9EQFcm_b7EpwHHXfWyQqNC-1OeC-gM15a090Agm_8VjoOWZYs9QJQnUjveweiL5EpUKCwn0oX7u6uaZ5oIoRh9ItB9Bb-raTA-ZvGlU4A37gAI2_qmPeJ26vXBxs-kl9AmoHUglz-u')"></div>
+<div class="absolute inset-0 bg-background/80 backdrop-blur-md"></div>
+</div>
+<!-- Main Content Container -->
+<main class="relative z-10 w-full max-w-[800px] mx-auto animate-entrance">
+<!-- Success Banner -->
+<div class="flex flex-col items-center text-center mb-xl">
+<div class="w-16 h-16 rounded-full bg-primary-container text-on-primary flex items-center justify-center mb-lg shadow-lg">
+<span class="material-symbols-outlined text-4xl" data-icon="check_circle">check_circle</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-sm">You're registered!</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mx-auto">
+                Your seat for the Distinguished Lecture Series is confirmed. A copy of your ticket has been sent to your email.
+            </p>
+</div>
+<!-- Ticket Card -->
+<div class="relative bg-surface-container-lowest rounded-xl shadow-[0_12px_24px_rgba(31,41,55,0.08)] border border-outline-variant overflow-hidden flex flex-col md:flex-row mb-xl animate-entrance delay-100">
+<!-- Left Side: Event Details -->
+<div class="p-lg md:p-xl flex-1 flex flex-col justify-between border-b md:border-b-0 md:border-r border-outline-variant border-dashed relative">
+<div class="mb-xxl">
+<div class="flex items-center gap-sm mb-lg">
+<span class="px-sm py-xs bg-primary-container/10 text-primary rounded-full font-label-sm text-label-sm uppercase tracking-widest">
+                            Distinguished Lecture
+                        </span>
+<span class="px-sm py-xs bg-secondary-container/20 text-secondary rounded-full font-label-sm text-label-sm">
+                            General Admission
+                        </span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md">
+                        The Future of Artificial Intelligence in Architecture
+                    </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-lg">
+                        Presented by Dr. Elena Rostova, Lead Researcher at the Institute for Advanced Design.
+                    </p>
+</div>
+<div class="grid grid-cols-2 gap-lg mt-auto">
+<div>
+<p class="font-label-sm text-label-sm text-secondary mb-xs">DATE &amp; TIME</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">Oct 24, 2024<br>6:00 PM - 8:00 PM</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-secondary mb-xs">LOCATION</p>
+<p class="font-body-md text-body-md text-on-surface font-medium">Main Auditorium<br>Convene Campus Hall</p>
+</div>
+<div class="col-span-2 mt-sm pt-sm border-t border-surface-variant">
+<p class="font-label-sm text-label-sm text-secondary mb-xs">ENTRY INSTRUCTIONS</p>
+<p class="font-body-sm text-body-sm text-on-surface">Please arrive 15 minutes early. Present this digital ticket at the main entrance for scanning.</p>
+</div>
+</div>
+</div>
+<!-- Ticket Cutouts (Visual only for desktop split) -->
+<div class="hidden md:block absolute left-[calc(66.666%-16px)] top-0 w-8 h-8 rounded-full bg-background -translate-y-1/2 border border-outline-variant shadow-inner z-10"></div>
+<div class="hidden md:block absolute left-[calc(66.666%-16px)] bottom-0 w-8 h-8 rounded-full bg-background translate-y-1/2 border border-outline-variant shadow-inner z-10"></div>
+<!-- Right Side: QR & Actions -->
+<div class="p-lg md:p-xl w-full md:w-1/3 flex flex-col items-center justify-center bg-surface-bright relative">
+<div class="mb-lg p-md bg-background rounded-lg border border-outline-variant shadow-sm w-48 h-48 qr-gradient flex items-center justify-center">
+<!-- Simulating a stylized QR code -->
+<span class="material-symbols-outlined text-[120px] text-primary opacity-90" data-icon="qr_code_2">qr_code_2</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-md text-center">TICKET ID: CNV-8472-991</p>
+<div class="w-full h-px bg-outline-variant my-md dashed"></div>
+<p class="font-body-sm text-body-sm text-center text-on-surface mb-xs">Johnathan Doe</p>
+<p class="font-body-sm text-body-sm text-center text-on-surface-variant">john.doe@example.com</p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row gap-md justify-center items-center animate-entrance delay-200">
+<button class="w-full sm:w-auto px-lg py-sm bg-primary-container text-on-primary rounded-[16px] font-label-md text-label-md hover:bg-surface-tint hover:shadow-[0_4px_12px_rgba(31,41,55,0.04)] transition-all duration-200 flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-xl" data-icon="calendar_add_on">calendar_add_on</span>
+                Add to Calendar
+            </button>
+<button class="w-full sm:w-auto px-lg py-sm bg-surface-container-lowest border border-outline-variant text-on-surface rounded-[16px] font-label-md text-label-md hover:bg-surface-container-low transition-all duration-200 flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-xl" data-icon="download">download</span>
+                Download PDF
+            </button>
+<button class="w-full sm:w-auto px-lg py-sm bg-transparent text-primary rounded-[16px] font-label-md text-label-md hover:text-surface-tint transition-all duration-200 flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-xl text-secondary" data-icon="share">share</span>
+                Share
+            </button>
+</div>
+<div class="mt-xl text-center animate-entrance delay-300">
+<a class="font-body-sm text-body-sm text-primary hover:text-surface-tint underline decoration-primary/30 transition-colors" href="#">
+                Return to Event Page
+            </a>
+</div>
+</main>
+
+</body></html>

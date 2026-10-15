@@ -1,0 +1,356 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Event Details - Convene</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind Config injected from system prompt -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#FCFBF8",
+                      "on-background": "#2B2B2B",
+                      "surface": "#FCFBF8",
+                      "surface-container-lowest": "#F8F4EC",
+                      "surface-container": "#F8F4EC",
+                      "surface-variant": "#F8F4EC",
+                      "on-surface": "#2B2B2B",
+                      "on-surface-variant": "#4A4A4A",
+                      "primary": "#6F2B46",
+                      "on-primary": "#ffffff",
+                      "surface-tint": "#5A2339",
+                      "primary-container": "#C9A66B",
+                      "on-primary-container": "#FCFBF8",
+                      "secondary": "#C9A66B",
+                      "secondary-container": "#F8F4EC",
+                      "on-secondary-container": "#2B2B2B",
+                      "outline-variant": "#E6E2D8",
+                      "outline": "#C9A66B",
+                      "error": "#BA1A1A",
+                      "error-container": "#FFDAD6",
+                      "tertiary-container": "#F8F4EC",
+                      "on-tertiary-container": "#2B2B2B",
+                      "inverse-surface": "#2B2B2B",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed": "#00201b",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#2e4a5b",
+                      "primary-fixed": "#bdece0",
+                      "primary-fixed-dim": "#a1d0c4",
+                      "surface-container-highest": "#d9e3f6",
+                      "tertiary-fixed": "#e5deff",
+                      "inverse-primary": "#a1d0c4",
+                      "on-tertiary-fixed": "#1b1832",
+                      "on-secondary-fixed": "#001e2d",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "secondary-fixed-dim": "#adcadf",
+                      "inverse-on-surface": "#eaf1ff",
+                      "tertiary": "#5f5b79",
+                      "on-primary-fixed-variant": "#214e45",
+                      "on-tertiary-fixed-variant": "#474360",
+                      "tertiary-fixed-dim": "#c8c2e5",
+                      "surface-bright": "#FCFBF8",
+                      "surface-container-low": "#F8F4EC",
+                      "secondary-fixed": "#c9e6fc",
+                      "surface-container-high": "#F8F4EC",
+                      "surface-dim": "#d0dbed"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "xl": "32px",
+                      "lg": "24px",
+                      "gutter": "24px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "64px",
+                      "xxl": "48px",
+                      "sm": "8px",
+                      "container-max": "1200px"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Playfair Display"
+                      ],
+                      "display-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Playfair Display"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.03em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen pt-16">
+<!-- TopNavBar (Nav suppressed for focused details view, but keeping the shell as requested per shared component logic if top level? Wait, "Details" implies task-focused/linear flow, so nav shell should be suppressed. I will omit TopNavBar and BottomNavBar for this focused screen to prioritize the Canvas.) -->
+<!-- Top Action Bar (Back / Share) -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 max-w-container-max mx-auto bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+<a class="flex items-center gap-sm text-secondary hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_back</span>
+<span class="font-label-md text-label-md hidden md:block">Back to Events</span>
+</a>
+<div class="flex items-center gap-md">
+<button class="p-2 rounded-full hover:bg-surface-variant text-secondary transition-colors">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-variant text-secondary transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</header>
+<main class="flex-grow w-full max-w-container-max mx-auto px-gutter py-xl mt-8">
+<!-- Hero Section -->
+<section class="relative w-full h-[400px] md:h-[500px] rounded-xl overflow-hidden mb-xl border border-outline-variant shadow-sm">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A sweeping aerial view of a futuristic, sustainable city concept bathed in warm, golden hour sunlight. Lush green rooftops, solar-panel-integrated glass facades, and extensive pedestrian parks define the landscape. The style is hyper-realistic and optimistic, characteristic of a high-end architectural visualization, with a clean, light-mode aesthetic and a vibrant yet harmonious palette centered on sage green and bright white." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAAUwht_wxlP8FBTMJHGbS5ThqIIthJygk0P_VC5oVeLwYszZ1Vh3VAnoIv9umsn5rDTCAhEwk8jpPJT0nitxIWyA1nHISjeM6xZojEjgCojvBy0uJ_R4omy51KbQmXNX4-S53n2CYVhAlfNbatb2uwSr3w9Gr9BRXKMTpn1t0umkq3XvInOszI2bkZChZKjFmBovFtnYcMdta2-TbhD7QKF67bubXjRa4HiJsK-ZvhwVInMYvlnpw-')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-inverse-surface/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-lg md:p-xl flex flex-col gap-md">
+<div class="flex gap-sm">
+<span class="px-3 py-1 rounded-full bg-primary-container/90 text-on-primary-container font-label-sm text-label-sm backdrop-blur-sm">Architecture</span>
+<span class="px-3 py-1 rounded-full bg-secondary-container/90 text-on-secondary-container font-label-sm text-label-sm backdrop-blur-sm">Sustainability</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-on-primary font-bold drop-shadow-md">The Future of Sustainable Urban Design</h1>
+<div class="flex flex-wrap gap-lg text-surface-variant font-body-sm md:font-body-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span>October 15, 2024 • 9:00 AM - 4:00 PM</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Innovation Hub, Room 402</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Content Grid (Bento Style) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- Left Column: Details & Schedule -->
+<div class="lg:col-span-2 flex flex-col gap-lg">
+<!-- About Section -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md">About the Event</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                        Join leading urban planners and environmental scientists for a deep dive into the integration of sustainable practices in modern city development. This intensive seminar will explore green infrastructure, passive energy design, and the socio-economic impacts of eco-friendly urban renewal.
+                    </p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        Expect interactive workshops, case studies of recently transformed neighborhoods, and a forward-looking panel discussion on policy changes required to meet 2050 climate goals.
+                    </p>
+</section>
+<!-- Schedule -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md">Agenda</h2>
+<div class="flex flex-col gap-4 relative">
+<!-- Connecting Line -->
+<div class="absolute left-[15px] top-[24px] bottom-[24px] w-[2px] bg-outline-variant/30"></div>
+<!-- Agenda Item -->
+<div class="flex gap-md relative z-10">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center border-2 border-surface shrink-0 mt-1">
+<span class="material-symbols-outlined text-primary text-sm">how_to_reg</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface">9:00 AM - Registration &amp; Coffee</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Networking breakfast in the main foyer.</p>
+</div>
+</div>
+<!-- Agenda Item -->
+<div class="flex gap-md relative z-10">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center border-2 border-surface shrink-0 mt-1">
+<span class="material-symbols-outlined text-on-primary-container text-sm">campaign</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface">10:00 AM - Keynote Address</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Dr. Elena Rostova on "The Living City Paradigm".</p>
+</div>
+</div>
+<!-- Agenda Item -->
+<div class="flex gap-md relative z-10">
+<div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center border-2 border-surface shrink-0 mt-1">
+<span class="material-symbols-outlined text-secondary text-sm">restaurant</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface">12:30 PM - Sustainable Lunch</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Locally sourced, zero-waste catering.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Speaker Profile -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm flex flex-col sm:flex-row gap-lg items-start">
+<img class="w-24 h-24 rounded-full object-cover border-2 border-primary-container/30 shrink-0" data-alt="A professional headshot of an academic female architect, mid-40s, with short dark hair, wearing a tailored charcoal blazer over a crisp white shirt. She has a warm, confident smile. The background is a brightly lit, modern design studio with subtle blueprints visible in a shallow depth of field. The lighting is soft and natural, emphasizing a premium, clean aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj5eKwk6r7DsoQIi8L3ut2qMagsSdyB9rYDrFJwVdlrQB4xJjlRHSarxwcdIkl_55tLPHPuTCs5P0AX5sOJdfAwjTqQe287Ge8y_Ldo06S3nzvkpPCvqFWbzCyUXMBTA6789boFoqhFp1839gz9jYhSkgBplm66MWV_0X7PBTcrJ5YYOGJylFisKzE3w8UsvggirE6TVOs-FUVGqR6XzZlArVuGFbndIFT4ghiMve_U5_gOs90EUrV">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-xs">Dr. Elena Rostova</h2>
+<p class="font-label-md text-label-md text-primary mb-sm">Lead Urbanist, GeoDesign Institute</p>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                            Dr. Rostova brings over 20 years of experience in blending ecological science with urban planning. Her recent work on the 'Sponge City' initiative has been adopted by three major metropolitan areas worldwide.
+                        </p>
+</div>
+</section>
+</div>
+<!-- Right Column: Registration Card & Map -->
+<div class="lg:col-span-1 flex flex-col gap-lg">
+<!-- Registration Stick Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-md sticky top-24">
+<div class="mb-md">
+<div class="flex justify-between items-end mb-2">
+<span class="font-headline-md text-headline-md text-on-surface font-semibold">Free</span>
+<span class="font-label-sm text-label-sm text-error font-medium px-2 py-1 bg-error-container/50 rounded-md">14 seats remaining</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Registration closes in 3 days.</p>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-container h-2 rounded-full mb-lg overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 85%;"></div>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg hover:bg-surface-tint transition-all active:scale-[0.98] shadow-sm mb-md flex justify-center items-center gap-sm">
+                        Register Now
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<div class="pt-md border-t border-outline-variant flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container font-label-md">CD</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Organized by</p>
+<p class="font-body-sm text-body-sm text-on-surface font-medium">Campus Design Board</p>
+</div>
+</div>
+</section>
+<!-- Venue Map -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="p-md border-b border-outline-variant">
+<h3 class="font-label-md text-label-md text-on-surface">Venue Location</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Innovation Hub, Campus North</p>
+</div>
+<img class="w-full h-48 object-cover" data-alt="A clean, minimalist 2D map interface focusing on a specific building labeled 'Innovation Hub'. The map uses a light-mode color palette with soft greys for streets, subtle sage greens for park areas, and white for buildings. A prominent, elegant pin marker points to the venue. The style mimics a high-end, bespoke digital map like Mapbox or custom Google Maps styling." data-location="University Campus North" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ0mA8nD4OLBvseYt4R0MAS12yh51a0jNrkBvk-gc_r9ojRWEZ96-bOkEZDFV2xfoN3u270S75-gVItgCyfAL0BvEBzYh441VEqkLfs1sTZtobWc_Ytpr9Wu_2S07CFpj1SbaGjs0sS-rvg1wjiDXJaopY2scmP8pGni98qWw7REuEb43cwA0TBdrJZ0k6NZWpt4uEhtYcBxE6x000PIoz5__bsAN7dZV5pnPQIwG98g8wvxJucUIR">
+</section>
+</div>
+</div>
+</main>
+<!-- Footer (Using Shared Component Details exactly) -->
+<footer class="w-full py-xl px-gutter flex flex-col md:flex-row justify-between items-center gap-md max-w-container-max mx-auto bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline flat no shadows">
+<div class="font-headline-md text-headline-md text-primary dark:text-primary-fixed">
+            Convene
+        </div>
+<div class="flex gap-md font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+<a class="hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-colors duration-200" href="#">Terms of Service</a>
+<a class="hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-colors duration-200" href="#">Help Center</a>
+<a class="hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-colors duration-200" href="#">Contact Us</a>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">
+            © 2024 Convene Campus. All rights reserved.
+        </div>
+</footer>
+</body></html>

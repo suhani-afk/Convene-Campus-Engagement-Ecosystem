@@ -1,0 +1,65 @@
+{
+  "sourceSha256": "203b7224e7c69c8220723926f42ceb88cda8a07a157c319bc460a15b506739fa",
+  "activeDatabase": "C:\\Users\\suhan\\OneDrive\\Desktop\\projects\\convene\\EventSphere\\app\\data\\convene.db",
+  "tables": [
+    {
+      "table": "colleges",
+      "preserved": 8
+    },
+    {
+      "table": "users",
+      "preserved": 250
+    },
+    {
+      "table": "user_roles",
+      "preserved": 287
+    },
+    {
+      "table": "organizations",
+      "preserved": 20
+    },
+    {
+      "table": "organization_members",
+      "preserved": 80
+    },
+    {
+      "table": "venues",
+      "preserved": 16
+    },
+    {
+      "table": "events",
+      "preserved": 60
+    },
+    {
+      "table": "registrations",
+      "preserved": 1250
+    },
+    {
+      "table": "tickets",
+      "preserved": 1250
+    },
+    {
+      "table": "attendance",
+      "preserved": 500
+    },
+    {
+      "table": "notifications",
+      "preserved": 300
+    },
+    {
+      "table": "notification_preferences",
+      "preserved": 250
+    },
+    {
+      "table": "audit_logs",
+      "preserved": 100
+    }
+  ],
+  "integrity": [
+    {
+      "integrity_check": "ok"
+    }
+  ],
+  "foreignKeys": [],
+  "authenticatedAccounts": 0
+}

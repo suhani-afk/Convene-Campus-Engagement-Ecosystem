@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Student Profile - Alex</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#FCFBF8",
+                        "on-background": "#2B2B2B",
+                        "surface": "#FCFBF8",
+                        "on-surface": "#2B2B2B",
+                        "primary": "#6F2B46",
+                        "primary-container": "#6F2B46",
+                        "on-primary-container": "#FCFBF8",
+                        "on-primary": "#FCFBF8",
+                        "surface-tint": "#6F2B46",
+                        "secondary": "#C9A66B",
+                        "on-secondary": "#2B2B2B",
+                        "surface-container-low": "#F8F4EC",
+                        "surface-container": "#F8F4EC",
+                        "surface-container-highest": "#EAE3D5",
+                        "surface-container-lowest": "#FCFBF8",
+                        "surface-variant": "#F8F4EC",
+                        "on-surface-variant": "#555555",
+                        "outline-variant": "#E0D7C6",
+                        "outline": "#C9A66B",
+                        "inverse-surface": "#2B2B2B",
+                        "inverse-on-surface": "#FCFBF8",
+                        "inverse-primary": "#C9A66B",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "xxl": "48px",
+                        "sm": "8px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.03em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #FCFBF8; color: #2B2B2B; }
+        .font-headline-md, .font-display-lg, .font-display-lg-mobile, .font-headline-lg { font-family: 'Playfair Display', serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 max-w-container-max mx-auto bg-surface border-b border-outline-variant flat no shadows">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-semibold text-primary">Convene</span>
+</div>
+<div class="flex items-center gap-lg hidden md:flex">
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors duration-200 flex items-center gap-sm" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+                Home
+            </a>
+<a class="font-label-md text-label-md text-secondary hover:text-primary transition-colors duration-200 flex items-center gap-sm" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+                Explore
+            </a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1 flex items-center gap-sm" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+                Profile
+            </a>
+</div>
+<div class="flex items-center gap-md text-primary">
+<button class="hover:text-secondary transition-colors duration-200 cursor-pointer transition-all active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:text-secondary transition-colors duration-200 cursor-pointer transition-all active:opacity-80">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</nav>
+<main class="flex-grow pt-[80px] pb-xl px-gutter md:px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg lg:gap-xl">
+<!-- Left Column: Profile Summary -->
+<div class="md:col-span-4 flex flex-col gap-lg">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col items-center text-center shadow-sm">
+<div class="w-32 h-32 rounded-full overflow-hidden mb-md border-4 border-surface-container-lowest shadow-md">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a young architecture student, wearing a smart casual outfit in muted sage greens and crisp whites. Shot with a shallow depth of field against a minimalist concrete and glass background, brightly lit to match a light-mode editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR7p-5y3ANq5HfUTjW94NSQ0_bj3ezVHtS_OJy45mzdXsyjdir_VNVESBhwCgFl1gJoJh9FSRu69ldpsYSjtRu1aQg9i-SQP-R71orWa01NROZwTDBpixbo0jzdinefeelrQ1X-874cqL22NKDZZBrzAMGaHt3Qgka7YM2SvplrgxZeGtxIK37-pCbgSMIK-3blmYgqrF6bkJPeX3XbHVwaXNbItlqOhscw2AB2kY67q7nLfzoLI8l">
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Alex Chen</h1>
+<p class="font-body-md text-body-md text-secondary mb-md">Architecture \u2022 Junior</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-lg max-w-xs">Passionate about sustainable urban spaces and community-centric design. Seeking to blend functional architecture with environmental consciousness.</p>
+<button class="bg-primary text-on-primary rounded-[16px] px-lg py-sm font-label-md text-label-md hover:bg-opacity-90 transition-colors w-full shadow-sm hover:shadow-md">
+                        Connect
+                    </button>
+</div>
+<!-- Stats / Quick Info -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md grid grid-cols-2 gap-md shadow-sm">
+<div class="flex flex-col items-center p-sm bg-surface-container-low rounded-lg">
+<span class="font-headline-md text-headline-md text-primary">24</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Volunteer Hrs</span>
+</div>
+<div class="flex flex-col items-center p-sm bg-surface-container-low rounded-lg">
+<span class="font-headline-md text-headline-md text-primary">3.8</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">GPA</span>
+</div>
+</div>
+<!-- Skills -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wider mb-md border-b border-outline-variant pb-xs">Skills &amp; Expertise</h3>
+<div class="flex flex-wrap gap-sm">
+<span class="bg-surface-container-low text-primary border border-outline-variant px-3 py-1 rounded-full font-label-sm text-label-sm">Design Thinking</span>
+<span class="bg-surface-container-low text-primary border border-outline-variant px-3 py-1 rounded-full font-label-sm text-label-sm">Urban Planning</span>
+<span class="bg-surface-container-low text-primary border border-outline-variant px-3 py-1 rounded-full font-label-sm text-label-sm">AutoCAD</span>
+<span class="bg-surface-container-low text-primary border border-outline-variant px-3 py-1 rounded-full font-label-sm text-label-sm">Sustainability</span>
+<span class="bg-surface-container-low text-primary border border-outline-variant px-3 py-1 rounded-full font-label-sm text-label-sm">SketchUp</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Details & Bento Grid -->
+<div class="md:col-span-8 flex flex-col gap-lg lg:gap-xl">
+<!-- Highlights Bento -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md lg:gap-lg">
+<!-- Certificates -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-colors"></div>
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Certificates</h3>
+<span class="material-symbols-outlined text-secondary" data-icon="workspace_premium">workspace_premium</span>
+</div>
+<ul class="space-y-md">
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-xs" data-icon="check_circle">check_circle</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">LEED Green Associate</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">USGBC \u2022 Issued 2023</p>
+</div>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] mt-xs" data-icon="check_circle">check_circle</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Advanced Parametric Design</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Coursera \u2022 Issued 2022</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Badges -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Achievements</h3>
+<span class="material-symbols-outlined text-secondary" data-icon="military_tech">military_tech</span>
+</div>
+<div class="grid grid-cols-3 gap-sm">
+<div class="flex flex-col items-center text-center group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center border border-outline-variant group-hover:border-primary transition-colors mb-xs">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors" data-icon="emoji_events">emoji_events</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Design Sprint Winner</span>
+</div>
+<div class="flex flex-col items-center text-center group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center border border-outline-variant group-hover:border-primary transition-colors mb-xs">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors" data-icon="volunteer_activism">volunteer_activism</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Community Builder</span>
+</div>
+<div class="flex flex-col items-center text-center group cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center border border-outline-variant group-hover:border-primary transition-colors mb-xs">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors" data-icon="park">park</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Eco Innovator</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Events Section -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="border-b border-outline-variant px-lg py-md flex gap-lg bg-surface-container-lowest">
+<button class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1">Attended Events</button>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors pb-1">Saved Events</button>
+</div>
+<div class="p-lg flex flex-col gap-md">
+<!-- Event Card 1 -->
+<div class="flex gap-md p-md rounded-lg border border-outline-variant hover:border-primary hover:shadow-sm transition-all group cursor-pointer bg-surface-container-lowest">
+<div class="w-24 h-24 rounded-md overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern architectural lecture hall interior with large windows letting in bright natural daylight. Students are engaged in a seminar, reflecting a clean, academic, light-mode aesthetic with muted greens and greys." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHXlKVbcalVQezpkC2CMVsXsauLOfs__opeKk_E0FP-TjvjrgIvVuFAvPNKXrfYh5x0yQvDpTdBf-5Vw2JHsFsXavpA2RX3EsmnJnujwu1leTy15ghYzeCoL8FU71P8W42y93rRPcJ977DN0B0OCI4svu0qFRuxoLXBG65iiBElmXSwMtKKcsaLKjbHaQ_JIlSfd6xbGcd9bwnpzATSArpMtAauELSMF61c5Lb_yF9_zzXsn1qw64N">
+</div>
+<div class="flex flex-col justify-center">
+<span class="font-label-sm text-label-sm text-secondary mb-xs">Architecture Dept</span>
+<h4 class="font-headline-md text-body-lg text-on-surface mb-xs group-hover:text-primary transition-colors">Future of Urban Canopy</h4>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-sm text-body-sm">Oct 12, 2023 \u2022 Main Auditorium</span>
+</div>
+</div>
+</div>
+<!-- Event Card 2 -->
+<div class="flex gap-md p-md rounded-lg border border-outline-variant hover:border-primary hover:shadow-sm transition-all group cursor-pointer bg-surface-container-lowest">
+<div class="w-24 h-24 rounded-md overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A collaborative workshop space with drafting tables, architectural models, and students working together. The setting is bright, minimalist, and editorial, featuring white walls, light wood, and subtle sage accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTJX167FsiSZky4UDXDSYU0IcKPoBS01LXIB5H52kob-rUaqpDt3riG8gLj8U_tPaouqpBLGvRYSEoB4uGyErRLGfq8wNXRmGWU_6S2r02rJdRatNBPLlzsKt_A0jRnloo7S_kOJZiud2TLyhWY8x6fScIhI1k4BP3-uspoyG6MAnj_dQmRi6EkfIwKYzeFA2XWm2VFW4JG4bkeiqwBYRf4DhVwmEDpTKNq_iidmRW4YWyq_4rfRNc">
+</div>
+<div class="flex flex-col justify-center">
+<span class="font-label-sm text-label-sm text-secondary mb-xs">Design Lab</span>
+<h4 class="font-headline-md text-body-lg text-on-surface mb-xs group-hover:text-primary transition-colors">Sustainable Materials Workshop</h4>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span class="font-body-sm text-body-sm">Sep 28, 2023 \u2022 Studio B</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-gutter flex flex-col md:flex-row justify-between items-center gap-md max-w-container-max mx-auto bg-surface-container-lowest border-t border-outline-variant flat no shadows">
+<span class="font-headline-md text-headline-md text-primary">\u00a9 2024 Convene Campus. All rights reserved.</span>
+<div class="flex gap-md font-body-sm text-body-sm text-on-surface-variant">
+<a class="hover:text-primary underline decoration-primary/30 transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="hover:text-primary underline decoration-primary/30 transition-colors duration-200" href="#">Terms of Service</a>
+<a class="hover:text-primary underline decoration-primary/30 transition-colors duration-200" href="#">Help Center</a>
+<a class="hover:text-primary underline decoration-primary/30 transition-colors duration-200" href="#">Contact Us</a>
+</div>
+</footer>
+</body></html>

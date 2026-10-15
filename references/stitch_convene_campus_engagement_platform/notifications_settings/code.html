@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Notification Center &amp; Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#2B2B2B",
+                      "surface-tint": "#6F2B46",
+                      "primary-container": "#F8F4EC",
+                      "error": "#ba1a1a",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed": "#33121F",
+                      "on-error-container": "#93000a",
+                      "tertiary-container": "#F8F4EC",
+                      "on-secondary-fixed-variant": "#404040",
+                      "primary-fixed": "#8C3A5A",
+                      "secondary": "#5E5E5E",
+                      "primary-fixed-dim": "#6F2B46",
+                      "surface-container-highest": "#F8F4EC",
+                      "tertiary-fixed": "#F8F4EC",
+                      "inverse-primary": "#C9A66B",
+                      "on-surface-variant": "#4A4A4A",
+                      "on-tertiary-fixed": "#1b1832",
+                      "on-secondary-fixed": "#2B2B2B",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "surface": "#FCFBF8",
+                      "secondary-fixed-dim": "#E8E2D9",
+                      "background": "#FCFBF8",
+                      "inverse-on-surface": "#F8F4EC",
+                      "on-surface": "#2B2B2B",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#C9A66B",
+                      "on-secondary-container": "#4A4A4A",
+                      "on-primary-fixed-variant": "#4E1D31",
+                      "on-tertiary-fixed-variant": "#474360",
+                      "surface-variant": "#F8F4EC",
+                      "tertiary-fixed-dim": "#E8E2D9",
+                      "surface-bright": "#FCFBF8",
+                      "surface-container-low": "#F8F4EC",
+                      "secondary-container": "#E8E2D9",
+                      "primary": "#6F2B46",
+                      "on-tertiary-container": "#2c2844",
+                      "secondary-fixed": "#E8E2D9",
+                      "outline": "#C9C0B3",
+                      "surface-container": "#F8F4EC",
+                      "on-background": "#2B2B2B",
+                      "surface-container-high": "#F8F4EC",
+                      "surface-dim": "#F3EFE8",
+                      "surface-container-lowest": "#ffffff",
+                      "outline-variant": "#E8E2D9",
+                      "on-primary-container": "#2B2B2B",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "xl": "32px",
+                      "lg": "24px",
+                      "gutter": "24px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "64px",
+                      "xxl": "48px",
+                      "sm": "8px",
+                      "container-max": "1200px"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Playfair Display"
+                      ],
+                      "display-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Playfair Display"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.03em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #FCFBF8; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col pt-16">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 max-w-container-max mx-auto left-0 right-0">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-semibold text-primary dark:text-primary-fixed">Convene</span>
+</div>
+<div class="hidden md:flex gap-lg">
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary hover:text-primary-container transition-colors duration-200 cursor-pointer transition-all active:opacity-80 font-label-md text-label-md flex items-center gap-sm" href="#">
+<span class="material-symbols-outlined text-tertiary" data-icon="home">home</span> Home
+            </a>
+<a class="text-secondary dark:text-secondary-fixed-dim hover:text-primary hover:text-primary-container transition-colors duration-200 cursor-pointer transition-all active:opacity-80 font-label-md text-label-md flex items-center gap-sm" href="#">
+<span class="material-symbols-outlined text-tertiary" data-icon="explore">explore</span> Explore
+            </a>
+<a class="text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1 hover:text-primary-container transition-colors duration-200 cursor-pointer transition-all active:opacity-80 font-label-md text-label-md flex items-center gap-sm" href="#">
+<span class="material-symbols-outlined text-tertiary" data-icon="settings">settings</span> Settings
+            </a>
+</div>
+<div class="flex items-center gap-sm text-primary dark:text-inverse-primary">
+<button class="p-2 hover:bg-surface-variant rounded-full transition-colors cursor-pointer transition-all active:opacity-80 hover:text-primary-container duration-200 relative text-tertiary">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2.5 h-2.5 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-2 hover:bg-surface-variant rounded-full transition-colors cursor-pointer transition-all active:opacity-80 hover:text-primary-container duration-200 text-tertiary">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<main class="flex-grow w-full max-w-container-max mx-auto px-gutter py-xl flex flex-col lg:flex-row gap-xl">
+<!-- Sidebar Navigation (Settings & Notifications) -->
+<aside class="w-full lg:w-64 flex-shrink-0">
+<nav class="sticky top-24 flex flex-col gap-xs">
+<div class="font-label-sm text-label-sm text-secondary uppercase tracking-wider mb-sm px-md">Menu</div>
+<a class="flex items-center gap-md px-md py-3 rounded-lg bg-surface-container-highest text-primary font-label-md text-label-md border-l-2 border-primary transition-colors" href="#notifications">
+<span class="material-symbols-outlined text-tertiary" data-icon="notifications">notifications</span>
+                    Notification Center
+                </a>
+<div class="font-label-sm text-label-sm text-secondary uppercase tracking-wider mt-lg mb-sm px-md">Settings</div>
+<a class="flex items-center gap-md px-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors font-label-md text-label-md" href="#personal-info">
+<span class="material-symbols-outlined text-tertiary" data-icon="person">person</span>
+                    Personal Info
+                </a>
+<a class="flex items-center gap-md px-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors font-label-md text-label-md" href="#security">
+<span class="material-symbols-outlined text-tertiary" data-icon="lock">lock</span>
+                    Password &amp; Security
+                </a>
+<a class="flex items-center gap-md px-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors font-label-md text-label-md" href="#privacy">
+<span class="material-symbols-outlined text-tertiary" data-icon="visibility_off">visibility_off</span>
+                    Privacy
+                </a>
+<a class="flex items-center gap-md px-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors font-label-md text-label-md" href="#appearance">
+<span class="material-symbols-outlined text-tertiary" data-icon="palette">palette</span>
+                    Appearance
+                </a>
+<a class="flex items-center gap-md px-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-colors font-label-md text-label-md" href="#accounts">
+<span class="material-symbols-outlined text-tertiary" data-icon="link">link</span>
+                    Connected Accounts
+                </a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-grow flex flex-col gap-xl min-w-0">
+<!-- Notification Center Section -->
+<section class="scroll-mt-24" id="notifications">
+<div class="mb-lg flex justify-between items-end">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Notification Center</h1>
+<p class="font-body-md text-body-md text-secondary mt-xs">Stay updated with your latest alerts and achievements.</p>
+</div>
+<button class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors">Mark all as read</button>
+</div>
+<!-- Timeline / Notifications Grid -->
+<div class="grid grid-cols-1 gap-md">
+<!-- Unread Notification (Achievement) -->
+<div class="bg-surface border border-outline-variant rounded-xl p-md flex gap-md items-start shadow-[0_4px_12px_rgba(31,41,55,0.04)] relative overflow-hidden group cursor-pointer hover:border-primary transition-colors">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="workspace_premium" data-weight="fill" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-label-md text-label-md text-on-surface">New Badge Earned!</h3>
+<span class="font-label-sm text-label-sm text-secondary">2m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Congratulations! You've unlocked the "Early Adopter" badge for joining the campus network during beta.</p>
+</div>
+</div>
+<!-- Read Notification (Update) -->
+<div class="bg-surface border border-outline-variant rounded-xl p-md flex gap-md items-start cursor-pointer hover:border-outline transition-colors">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="update">update</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-label-md text-label-md text-on-surface">System Update Scheduled</h3>
+<span class="font-label-sm text-label-sm text-secondary">2h ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Downtime is expected this Sunday from 2 AM to 4 AM EST for routine maintenance.</p>
+</div>
+</div>
+<!-- Read Notification (Reminder) -->
+<div class="bg-surface border border-outline-variant rounded-xl p-md flex gap-md items-start cursor-pointer hover:border-outline transition-colors">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-label-md text-label-md text-on-surface">Upcoming Event Reminder</h3>
+<span class="font-label-sm text-label-sm text-secondary">Yesterday</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Don't forget the "Design Leadership Workshop" tomorrow at 10:00 AM.</p>
+</div>
+</div>
+</div>
+<div class="mt-md text-center">
+<button class="font-label-md text-label-md text-secondary hover:text-primary transition-colors py-2 px-4 border border-outline-variant rounded-full">View Older Notifications</button>
+</div>
+</section>
+<hr class="border-outline-variant my-xl hidden lg:block">
+<!-- Settings Section -->
+<section class="scroll-mt-24" id="settings">
+<div class="mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Settings</h2>
+<p class="font-body-md text-body-md text-secondary mt-xs">Manage your personal preferences and account security.</p>
+</div>
+<!-- Bento Grid Layout for Settings -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Personal Info Card -->
+<div class="bg-surface border border-outline-variant rounded-xl p-lg scroll-mt-24" id="personal-info">
+<div class="flex items-center gap-sm mb-md text-on-surface">
+<span class="material-symbols-outlined text-tertiary" data-icon="person">person</span>
+<h3 class="font-label-md text-label-md text-lg">Personal Info</h3>
+</div>
+<div class="space-y-md">
+<div>
+<label class="block font-label-sm text-label-sm text-secondary mb-xs">Full Name</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none transition-all" type="text" value="Jane Doe">
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-secondary mb-xs">Email Address</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none transition-all" type="email" value="jane.doe@example.com">
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-2 rounded-lg hover:bg-primary/90 transition-colors shadow-sm hover:shadow-[0_4px_12px_rgba(31,41,55,0.04)]">Save Changes</button>
+</div>
+</div>
+<!-- Password & Security Card -->
+<div class="bg-surface border border-outline-variant rounded-xl p-lg scroll-mt-24" id="security">
+<div class="flex items-center gap-sm mb-md text-on-surface">
+<span class="material-symbols-outlined text-tertiary" data-icon="lock">lock</span>
+<h3 class="font-label-md text-label-md text-lg">Password &amp; Security</h3>
+</div>
+<div class="space-y-md">
+<div>
+<label class="block font-label-sm text-label-sm text-secondary mb-xs">Current Password</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none transition-all" placeholder="••••••••" type="password">
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-secondary mb-xs">New Password</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/10 outline-none transition-all" placeholder="••••••••" type="password">
+</div>
+<button class="w-full border border-outline-variant text-on-surface font-label-md text-label-md py-2 rounded-lg hover:border-primary hover:text-primary transition-colors">Update Password</button>
+</div>
+</div>
+<!-- Preferences / Appearance (Spans full width on md screens) -->
+<div class="bg-surface border border-outline-variant rounded-xl p-lg md:col-span-2 scroll-mt-24" id="appearance">
+<div class="flex items-center gap-sm mb-md text-on-surface">
+<span class="material-symbols-outlined text-tertiary" data-icon="palette">palette</span>
+<h3 class="font-label-md text-label-md text-lg">Appearance &amp; Preferences</h3>
+</div>
+<div class="flex flex-col sm:flex-row gap-lg">
+<div class="flex-1">
+<h4 class="font-label-sm text-label-sm text-secondary mb-sm">Theme</h4>
+<div class="flex gap-sm">
+<button class="flex-1 border-2 border-primary bg-surface-container text-primary font-label-md text-label-md py-2 rounded-lg flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-sm" data-icon="light_mode">light_mode</span> Light
+                                    </button>
+<button class="flex-1 border border-outline-variant text-secondary hover:border-primary hover:text-primary font-label-md text-label-md py-2 rounded-lg flex items-center justify-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="dark_mode">dark_mode</span> Dark
+                                    </button>
+</div>
+</div>
+<div class="flex-1">
+<h4 class="font-label-sm text-label-sm text-secondary mb-sm">Email Notifications</h4>
+<label class="flex items-center gap-sm cursor-pointer mb-sm">
+<input checked="" class="form-checkbox text-primary rounded border-outline-variant focus:ring-primary/20" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface">Receive weekly digest</span>
+</label>
+<label class="flex items-center gap-sm cursor-pointer">
+<input class="form-checkbox text-primary rounded border-outline-variant focus:ring-primary/20" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface">Important announcements only</span>
+</label>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline w-full mt-auto">
+<div class="w-full py-xl px-gutter flex flex-col md:flex-row justify-between items-center gap-md max-w-container-max mx-auto">
+<div class="flex flex-col items-center md:items-start gap-sm">
+<span class="font-headline-md text-headline-md text-primary dark:text-primary-fixed">Convene</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">© 2024 Convene Campus. All rights reserved.</span>
+</div>
+<nav class="flex flex-wrap justify-center md:justify-end gap-md">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-colors duration-200" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-colors duration-200" href="#">Help Center</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-colors duration-200" href="#">Contact Us</a>
+</nav>
+</div>
+</footer>
+</body></html>

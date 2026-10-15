@@ -1,0 +1,376 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Organizer Workspace - Events Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Playfair+Display:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fcf9f8",
+                        "on-tertiary-fixed-variant": "#5c4211",
+                        "on-background": "#1b1c1c",
+                        "surface-container": "#f0eded",
+                        "tertiary-container": "#573e0c",
+                        "tertiary": "#3d2900",
+                        "on-surface": "#1b1c1c",
+                        "on-secondary-fixed": "#1c1c17",
+                        "tertiary-fixed-dim": "#e6c184",
+                        "outline-variant": "#d7c1c6",
+                        "primary": "#531430",
+                        "on-primary-fixed-variant": "#742f4a",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#857277",
+                        "on-primary-container": "#ef95b3",
+                        "inverse-surface": "#303030",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e4e2e1",
+                        "secondary-fixed-dim": "#c9c6bf",
+                        "primary-fixed": "#ffd9e3",
+                        "on-tertiary-container": "#cdaa6e",
+                        "inverse-on-surface": "#f3f0f0",
+                        "surface-bright": "#fcf9f8",
+                        "inverse-primary": "#ffb0c9",
+                        "surface-tint": "#914662",
+                        "surface-container-low": "#f6f3f2",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e4e2e1",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary-fixed": "#271900",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#3d021e",
+                        "primary-container": "#6f2b46",
+                        "on-secondary-fixed-variant": "#484741",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#66645e",
+                        "secondary-container": "#e6e2da",
+                        "on-surface-variant": "#524347",
+                        "primary-fixed-dim": "#ffb0c9",
+                        "surface-container-high": "#eae7e7",
+                        "secondary-fixed": "#e6e2da",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#605e58",
+                        "error-container": "#ffdad6",
+                        "background": "#fcf9f8",
+                        "tertiary-fixed": "#ffdea9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xs": "4px",
+                        "xl": "40px",
+                        "container-max": "1280px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "xxl": "64px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "1.0", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #fcf9f8; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1; }
+        
+        /* Custom scrollbar for table container */
+        .table-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .table-scroll::-webkit-scrollbar-track { background: transparent; }
+        .table-scroll::-webkit-scrollbar-thumb { background-color: #dcd9d9; border-radius: 20px; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased flex flex-col md:flex-row min-h-screen">
+<!-- Mobile Nav Header (Placeholder for mobile layout consistency) -->
+<div class="md:hidden bg-surface-container-lowest border-b border-outline-variant p-margin-mobile flex justify-between items-center z-50 sticky top-0">
+<div class="font-headline-md text-headline-md font-bold text-primary">Organizer Workspace</div>
+<button class="p-2 text-on-surface"><span class="material-symbols-outlined">menu</span></button>
+</div>
+<!-- SideNavBar (Desktop Only) -->
+<nav class="hidden md:flex h-screen w-64 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant flex-col py-lg z-40">
+<div class="px-lg mb-xl">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant bg-surface-container-lowest">
+<img alt="Organizer Workspace Logo" class="w-full h-full object-cover" data-alt="A minimal, elegant logo for a campus organization workspace. The logo features a stylized geometric C combined with a subtle academic pillar motif. The color palette uses deep wine red and soft cream, set against a clean white background. High contrast, sharp edges, professional design aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6X8dPUR8-bpwl4GrD9Ujk9-Jx3TbN6B7IoWO2HoCSYT7BjqZWYZvpwxD7l4gEO9x-uaBh7FK_KsKNaq8ABMDIfXeun0Pi1jrM8by-BsityD0MrHNVsiX15yjaeFU_aJIlmbx4us09GdnRhBiK0V-HUA-E08cln0fnNAgee2cbDTvBWyQiE8_3Lcfx8KSmEJvBsz9UzwJyXBW_AdG9xDX9MWggDZ8J5Q9FVO4_urmc0rPfvIHW_7Vb">
+</div>
+<div>
+<h1 class="font-headline-sm text-[16px] font-bold text-primary leading-tight">Organizer Workspace</h1>
+<p class="font-body-sm text-[12px] text-on-surface-variant">Campus Management</p>
+</div>
+</div>
+<button class="w-full mt-lg bg-primary-container text-on-primary font-label-md text-label-md py-3 rounded-lg hover:opacity-90 transition-opacity flex justify-center items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Create Event
+            </button>
+</div>
+<div class="flex-1 overflow-y-auto px-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all font-label-md text-label-md rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center gap-3 bg-surface-container-highest text-primary rounded-lg px-4 py-3 border-l-4 border-primary font-label-md text-label-md active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined filled text-[20px]">calendar_month</span>
+                Events Manager
+            </a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all font-label-md text-label-md rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">analytics</span>
+                Analytics
+            </a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all font-label-md text-label-md rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">group</span>
+                Team
+            </a>
+</div>
+<div class="px-4 mt-auto pt-lg border-t border-outline-variant flex flex-col gap-1">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all font-label-md text-label-md rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-container transition-all font-label-md text-label-md rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">help</span>
+                Help
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 bg-background min-h-screen flex flex-col w-full relative">
+<!-- Top Action Bar -->
+<header class="px-margin-mobile md:px-gutter py-lg flex flex-col md:flex-row md:items-center justify-between gap-md border-b border-outline-variant bg-surface-container-lowest sticky top-0 z-30 shadow-sm">
+<div>
+<h2 class="font-headline-md text-headline-md font-bold text-on-background">Events Manager</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Manage, track, and analyze your campus events.</p>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-md w-full md:w-auto">
+<div class="relative w-full sm:w-64 lg:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface rounded-lg border border-outline-variant focus:border-tertiary-container focus:ring-1 focus:ring-tertiary-container outline-none transition-all font-body-sm text-body-sm text-on-background placeholder-on-surface-variant shadow-sm" placeholder="Search events..." type="text">
+</div>
+<button class="md:hidden w-full bg-primary-container text-on-primary font-label-md text-label-md py-2 px-4 rounded-lg hover:opacity-90 transition-opacity flex justify-center items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Create Event
+                </button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-margin-mobile md:p-gutter flex-1 flex flex-col max-w-container-max mx-auto w-full">
+<!-- Filters -->
+<div class="flex flex-wrap items-center gap-2 mb-lg border-b border-outline-variant pb-xs">
+<button class="px-4 py-2 font-label-md text-label-md text-primary border-b-2 border-primary bg-surface-container-low rounded-t-sm transition-colors">All Events (24)</button>
+<button class="px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-background hover:bg-surface-container-lowest rounded-t-sm transition-colors">Active (8)</button>
+<button class="px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-background hover:bg-surface-container-lowest rounded-t-sm transition-colors">Drafts (3)</button>
+<button class="px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:text-on-background hover:bg-surface-container-lowest rounded-t-sm transition-colors">Past (13)</button>
+</div>
+<!-- Table Container (Glassmorphism-inspired card) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex-1 flex flex-col">
+<div class="overflow-x-auto table-scroll flex-1">
+<table class="w-full min-w-[800px] text-left border-collapse">
+<thead class="bg-surface border-b border-outline-variant sticky top-0 z-10">
+<tr>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold w-12 text-center">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container w-4 h-4 cursor-pointer" type="checkbox">
+</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Event</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Date &amp; Time</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Registrations</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Status</th>
+<th class="py-3 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50">
+<!-- Row 1: Active Event -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-4 text-center">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container w-4 h-4 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity" type="checkbox">
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-16 rounded-md overflow-hidden bg-surface-variant border border-outline-variant/50 flex-shrink-0">
+<img alt="Event Poster Thumbnail" class="w-full h-full object-cover" data-alt="A highly detailed event poster thumbnail for a Spring Gala. The design features elegant serif typography overlaid on a soft, abstract watercolor background blending wine red and pale gold. Subtle floral motifs decorate the corners. The overall aesthetic is sophisticated, premium, and inviting, suitable for a formal campus event." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB89EZEZ6ZAhOvLXlhfhD9Ke3azwoVoN5GMksmJTdpy3qxE3DM-fglhDbu9Cv-fxSreg3qxK4Djc-xIPSdyWI8Ilesv_BejQDxONw1XP_1sN9dGJ0kMvop2MPeH5FDYCDmFpeho5SYjcOsBkrxKbCqncKCkbmd15SX_4alkpVmjqu5Pk-c5QOGy4le-j9gaZ5k-apA7hnuX_nj3mKZQDYFjT-Ne4MVnH4FdDrq_4FqS1BbBK2E6Icdq">
+</div>
+<div>
+<a class="font-label-md text-label-md text-on-background font-semibold hover:text-primary transition-colors line-clamp-1" href="#">Annual Spring Alumni Gala</a>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-1 line-clamp-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Grand Ballroom
+                                            </p>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="font-body-sm text-body-sm text-on-background">May 15, 2024</div>
+<div class="font-body-sm text-[12px] text-on-surface-variant mt-0.5">7:00 PM - 11:00 PM</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-surface-variant rounded-full overflow-hidden max-w-[100px]">
+<div class="h-full bg-primary-container rounded-full" style="width: 85%;"></div>
+</div>
+<span class="font-label-sm text-[12px] text-on-background font-medium">340/400</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#eaf4e6] text-[#2d5c22] font-label-sm text-label-sm border border-[#c3e1b7]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#468e35]"></span> Live
+                                    </span>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-md transition-all tooltip-trigger" title="Edit">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-md transition-all tooltip-trigger" title="Analytics">
+<span class="material-symbols-outlined text-[18px]">bar_chart</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-md transition-all tooltip-trigger" title="More options">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Draft Event -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-4 px-4 text-center">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container w-4 h-4 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity" type="checkbox">
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-16 rounded-md overflow-hidden bg-surface-variant border border-outline-variant/50 flex-shrink-0 flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-[24px]">image</span>
+</div>
+<div>
+<a class="font-label-md text-label-md text-on-background font-semibold hover:text-primary transition-colors line-clamp-1" href="#">Tech Career Fair 2024</a>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-1 line-clamp-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Student Union Annex
+                                            </p>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="font-body-sm text-body-sm text-on-background">Sep 10, 2024</div>
+<div class="font-body-sm text-[12px] text-on-surface-variant mt-0.5">10:00 AM - 4:00 PM</div>
+</td>
+<td class="py-4 px-4">
+<span class="font-body-sm text-[13px] text-on-surface-variant italic">Not published</span>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm border border-outline-variant/50">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Draft
+                                    </span>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-md transition-all tooltip-trigger" title="Edit">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-md transition-all tooltip-trigger" title="Publish">
+<span class="material-symbols-outlined text-[18px]">publish</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded-md transition-all tooltip-trigger" title="Delete">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Completed Event -->
+<tr class="hover:bg-surface-container-low transition-colors group opacity-75">
+<td class="py-4 px-4 text-center">
+<input class="rounded border-outline-variant text-primary-container focus:ring-primary-container w-4 h-4 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity" type="checkbox">
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-16 rounded-md overflow-hidden bg-surface-variant border border-outline-variant/50 flex-shrink-0 grayscale">
+<img alt="Event Poster Thumbnail" class="w-full h-full object-cover" data-alt="A minimalist event poster thumbnail for a guest lecture series. The design relies heavily on stark white space with a single, bold geometric shape in deep charcoal grey. Typography is clean, modern sans-serif. The style is intellectual, restrained, and highly professional, typical of an academic symposium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmCfT2Bfk4sWKm8V5KUsPu1vu8Vyu6mtp99aTd7FdIkIwUhJizAVpD19mNX8e6EyfGBiGhkWIdveGIGOo_oXTKSjaa22LAlMJ0yZMO26w0Duz3zM_BSF7jDLaEJ9ErC2vPccQuDbFfbLpLwaGsQIL5gIIMPLIFtNoPjWGVhBRmcGVOXL1SGLStLCgx0Z93FE76zkLdJBXYTSmISuv9GsLaPTwErO9eqrUpgw-cLm5RogBAj7USI-pi">
+</div>
+<div>
+<a class="font-label-md text-label-md text-on-surface-variant font-semibold hover:text-primary transition-colors line-clamp-1" href="#">Guest Lecture: Future of AI</a>
+<p class="font-body-sm text-[12px] text-outline mt-1 line-clamp-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Science Building Room 101
+                                            </p>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="font-body-sm text-body-sm text-on-surface-variant">Feb 28, 2024</div>
+<div class="font-body-sm text-[12px] text-outline mt-0.5">2:00 PM - 3:30 PM</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-surface-variant rounded-full overflow-hidden max-w-[100px]">
+<div class="h-full bg-outline rounded-full" style="width: 100%;"></div>
+</div>
+<span class="font-label-sm text-[12px] text-on-surface-variant font-medium">150/150</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface text-on-surface-variant font-label-sm text-label-sm border border-outline-variant">
+<span class="material-symbols-outlined text-[12px]">check</span> Completed
+                                    </span>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-md transition-all tooltip-trigger" title="Analytics">
+<span class="material-symbols-outlined text-[18px]">bar_chart</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded-md transition-all tooltip-trigger" title="Duplicate">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="bg-surface border-t border-outline-variant p-4 flex items-center justify-between">
+<span class="font-body-sm text-[13px] text-on-surface-variant">Showing 1 to 3 of 24 entries</span>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-md border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md bg-primary-container text-on-primary font-label-sm font-semibold transition-colors">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md border border-outline-variant text-on-surface hover:bg-surface-container-low font-label-sm font-medium transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md border border-outline-variant text-on-surface hover:bg-surface-container-low font-label-sm font-medium transition-colors">3</button>
+<span class="px-1 text-outline">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-md border border-outline-variant text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

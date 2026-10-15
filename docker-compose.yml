@@ -1,11 +1,15 @@
-version: "3.8"
-
 services:
-  eventsphere:
+  convene:
     build: .
-    container_name: eventsphere-app
     ports:
       - "3000:3000"
+    env_file:
+      - app/.env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: file:/convene/app/data/convene.db
+    volumes:
+      - convene-data:/convene/app/data
     restart: unless-stopped
-
-    
+volumes:
+  convene-data:

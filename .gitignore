@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.next-browser/
+.env
+.env.*
+!.env.example
+app/data/
+app/src/generated/
+app/test-results/
+app/playwright-report/
+app/tsconfig.tsbuildinfo
+app/next-env.d.ts
+*.log
+.netlify/
+.deploy-tools/

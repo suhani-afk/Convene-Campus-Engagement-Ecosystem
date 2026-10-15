@@ -1,0 +1,528 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Convene - Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fcf9f8",
+                        "on-tertiary-fixed-variant": "#5c4211",
+                        "on-background": "#1b1c1c",
+                        "surface-container": "#f0eded",
+                        "tertiary-container": "#573e0c",
+                        "tertiary": "#3d2900",
+                        "on-surface": "#1b1c1c",
+                        "on-secondary-fixed": "#1c1c17",
+                        "tertiary-fixed-dim": "#e6c184",
+                        "outline-variant": "#d7c1c6",
+                        "primary": "#531430",
+                        "on-primary-fixed-variant": "#742f4a",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#857277",
+                        "on-primary-container": "#ef95b3",
+                        "inverse-surface": "#303030",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e4e2e1",
+                        "secondary-fixed-dim": "#c9c6bf",
+                        "primary-fixed": "#ffd9e3",
+                        "on-tertiary-container": "#cdaa6e",
+                        "inverse-on-surface": "#f3f0f0",
+                        "surface-bright": "#fcf9f8",
+                        "inverse-primary": "#ffb0c9",
+                        "surface-tint": "#914662",
+                        "surface-container-low": "#f6f3f2",
+                        "error": "#ba1a1a",
+                        "surface-variant": "#e4e2e1",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary-fixed": "#271900",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#3d021e",
+                        "primary-container": "#6f2b46",
+                        "on-secondary-fixed-variant": "#484741",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#66645e",
+                        "secondary-container": "#e6e2da",
+                        "on-surface-variant": "#524347",
+                        "primary-fixed-dim": "#ffb0c9",
+                        "surface-container-high": "#eae7e7",
+                        "secondary-fixed": "#e6e2da",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#605e58",
+                        "error-container": "#ffdad6",
+                        "background": "#fcf9f8",
+                        "tertiary-fixed": "#ffdea9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xs": "4px",
+                        "xl": "40px",
+                        "container-max": "1280px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "xxl": "64px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "1.0", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: theme('colors.surface'); color: theme('colors.on-surface'); }
+        h1, h2, h3, h4, h5, h6, .font-serif { font-family: 'Playfair Display', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .filled-icon { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        
+        /* Custom Scrollbar for sleekness */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: theme('colors.outline-variant'); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: theme('colors.outline'); }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex bg-surface">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant py-lg z-20">
+<div class="px-gutter mb-xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-lg">
+<span class="material-symbols-outlined">apartment</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary">Organizer Workspace</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Campus Management</p>
+</div>
+</div>
+<div class="px-4 mb-lg">
+<button class="w-full bg-primary text-on-primary rounded-lg py-3 px-4 flex items-center justify-center gap-2 font-label-md text-label-md hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Create Event
+            </button>
+</div>
+<div class="flex-1 flex flex-col gap-1 px-4 overflow-y-auto">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container transition-all active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container transition-all active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Events Manager</span>
+</a>
+<a class="flex items-center gap-3 bg-surface-container-highest text-primary rounded-lg px-4 py-3 border-l-4 border-primary active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined filled-icon" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container transition-all active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md text-label-md">Team</span>
+</a>
+</div>
+<div class="mt-auto px-4 flex flex-col gap-1 pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container transition-all active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container transition-all active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Help</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen max-w-container-max mx-auto w-full">
+<!-- Top Navigation (Mobile/Tablet Top Bar conceptually, used here for header area) -->
+<header class="flex justify-between items-center w-full px-margin-mobile md:px-gutter h-20 bg-surface border-b border-outline-variant sticky top-0 z-10">
+<div class="md:hidden flex items-center gap-3">
+<button class="text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold text-primary tracking-tight">Convene</span>
+</div>
+<div class="hidden md:flex items-center gap-2">
+<h1 class="font-headline-lg text-headline-lg text-on-background">Deep-dive Analytics</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-sm font-body-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-64 transition-all" placeholder="Search data..." type="text">
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A professional headshot of a young university student event organizer smiling slightly, warm natural lighting, shallow depth of field, minimalist neutral background, high quality editorial portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_dlG9qMouDBlVb3t11pCFoEFroqXpCADsJM5DLY2utx7SneB3ofJHJ6OlKiPxVnMS3IaVu12MMj5Tf0cbidA0KTQD4XSFw9WE-qRK1OFaKplbvS9eW0wHYPLqP0XY-XLmb3A2-la2Moqc0RmbIk8nh0Clfq1VgHKQWOcIP1iSaCp3L8MAhIBtgLSGHWbXZU09rsQ6bK_yPCFW_aPcDRB9LPoQz3VlZw312CrVDeKifAkRbm_Wjl__">
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="p-margin-mobile md:p-gutter flex flex-col gap-lg md:gap-xl w-full">
+<!-- Filters & Timeframe -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors">This Week</button>
+<button class="px-4 py-2 bg-secondary-container text-on-secondary-container rounded-lg font-label-md text-label-md border-l-2 border-primary">This Month</button>
+<button class="px-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors hidden sm:block">Fall Semester</button>
+</div>
+<button class="flex items-center gap-2 text-primary font-label-md text-label-md hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">download</span> Export Report
+                </button>
+</div>
+<!-- Top KPIs Bento Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+<!-- KPI 1 -->
+<div class="bg-secondary p-6 rounded-xl border border-outline-variant flex flex-col gap-2 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-surface-container-lowest opacity-20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-700"></div>
+<span class="material-symbols-outlined text-outline">groups</span>
+<p class="font-label-md text-label-md text-on-surface-variant mt-2 uppercase tracking-wider">Total Registrations</p>
+<h3 class="font-headline-lg text-headline-lg text-on-background">12,450</h3>
+<p class="font-label-sm text-label-sm text-secondary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +14.5% vs last month
+                    </p>
+</div>
+<!-- KPI 2 -->
+<div class="bg-secondary p-6 rounded-xl border border-outline-variant flex flex-col gap-2 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-surface-container-lowest opacity-20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-700"></div>
+<span class="material-symbols-outlined text-outline">event_available</span>
+<p class="font-label-md text-label-md text-on-surface-variant mt-2 uppercase tracking-wider">Events Hosted</p>
+<h3 class="font-headline-lg text-headline-lg text-on-background">142</h3>
+<p class="font-label-sm text-label-sm text-secondary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +5 this month
+                    </p>
+</div>
+<!-- KPI 3 -->
+<div class="bg-secondary p-6 rounded-xl border border-outline-variant flex flex-col gap-2 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-surface-container-lowest opacity-20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-700"></div>
+<span class="material-symbols-outlined text-outline">how_to_reg</span>
+<p class="font-label-md text-label-md text-on-surface-variant mt-2 uppercase tracking-wider">Avg. Turnout Rate</p>
+<h3 class="font-headline-lg text-headline-lg text-on-background">68%</h3>
+<p class="font-label-sm text-label-sm text-error mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_down</span> -2.1% vs last month
+                    </p>
+</div>
+<!-- KPI 4 -->
+<div class="bg-secondary p-6 rounded-xl border border-outline-variant flex flex-col gap-2 relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-surface-container-lowest opacity-20 rounded-full blur-xl group-hover:scale-150 transition-transform duration-700"></div>
+<span class="material-symbols-outlined text-outline">volunteer_activism</span>
+<p class="font-label-md text-label-md text-on-surface-variant mt-2 uppercase tracking-wider">Active Volunteers</p>
+<h3 class="font-headline-lg text-headline-lg text-on-background">845</h3>
+<p class="font-label-sm text-label-sm text-secondary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +12% vs last month
+                    </p>
+</div>
+</div>
+<!-- Main Charts Row -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Bar Chart: Popularity -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant lg:col-span-2 shadow-sm flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background">Event Popularity</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Registrations by Category</p>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">more_horiz</span></button>
+</div>
+<div class="relative w-full h-64 md:h-80 flex-grow">
+<canvas id="categoryBarChart" width="741" height="402" style="display: block; box-sizing: border-box; height: 322px; width: 593.1px;"></canvas>
+</div>
+</div>
+<!-- Donut Chart: Attendance -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background">Attendance Status</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Overall Turnout vs No-show</p>
+</div>
+</div>
+<div class="relative w-full h-48 md:h-64 flex-grow flex items-center justify-center">
+<canvas id="attendanceDonutChart" width="324" height="320" style="display: block; box-sizing: border-box; height: 256px; width: 259.7px;"></canvas>
+<!-- Center Label for Donut -->
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<span class="font-headline-md text-headline-md text-on-background font-bold">68%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wide">Turnout</span>
+</div>
+</div>
+<div class="mt-4 flex flex-col gap-2">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-[#6F2B46]"></div><span class="text-on-background">Attended</span></div>
+<span class="font-bold">8,466</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<div class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-[#d7c1c6]"></div><span class="text-on-background">No-show</span></div>
+<span class="font-bold">3,984</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Metrics Row -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Heatmap (Simulated via Grid) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background">Peak Registration Hours</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">When students are signing up</p>
+</div>
+</div>
+<div class="overflow-x-auto">
+<div class="min-w-[500px]">
+<!-- Heatmap Header -->
+<div class="grid grid-cols-8 gap-1 mb-2 font-label-sm text-label-sm text-on-surface-variant text-center">
+<div class="text-left">Time</div>
+<div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+</div>
+<!-- Heatmap Rows -->
+<div class="flex flex-col gap-1">
+<!-- Morning -->
+<div class="grid grid-cols-8 gap-1 items-center">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Morning</div>
+<div class="h-8 rounded bg-primary/10"></div>
+<div class="h-8 rounded bg-primary/20"></div>
+<div class="h-8 rounded bg-primary/30"></div>
+<div class="h-8 rounded bg-primary/20"></div>
+<div class="h-8 rounded bg-primary/10"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+</div>
+<!-- Noon -->
+<div class="grid grid-cols-8 gap-1 items-center">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Noon</div>
+<div class="h-8 rounded bg-primary/40"></div>
+<div class="h-8 rounded bg-primary/50"></div>
+<div class="h-8 rounded bg-primary/60"></div>
+<div class="h-8 rounded bg-primary/40"></div>
+<div class="h-8 rounded bg-primary/30"></div>
+<div class="h-8 rounded bg-primary/10"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+</div>
+<!-- Evening -->
+<div class="grid grid-cols-8 gap-1 items-center">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Evening</div>
+<div class="h-8 rounded bg-primary/70"></div>
+<div class="h-8 rounded bg-primary/90"></div>
+<div class="h-8 rounded bg-primary/80"></div>
+<div class="h-8 rounded bg-primary/60"></div>
+<div class="h-8 rounded bg-primary/20"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-primary/10"></div>
+</div>
+<!-- Night -->
+<div class="grid grid-cols-8 gap-1 items-center">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Night</div>
+<div class="h-8 rounded bg-primary/30"></div>
+<div class="h-8 rounded bg-primary/20"></div>
+<div class="h-8 rounded bg-primary/20"></div>
+<div class="h-8 rounded bg-primary/10"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+</div>
+</div>
+<!-- Legend -->
+<div class="flex items-center justify-end gap-2 mt-4 font-label-sm text-label-sm text-on-surface-variant">
+<span>Low</span>
+<div class="flex gap-px">
+<div class="w-4 h-4 rounded-sm bg-surface-container"></div>
+<div class="w-4 h-4 rounded-sm bg-primary/30"></div>
+<div class="w-4 h-4 rounded-sm bg-primary/60"></div>
+<div class="w-4 h-4 rounded-sm bg-primary/90"></div>
+</div>
+<span>High</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Club Metrics List -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background">Top Performing Clubs</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">By registration volume</p>
+</div>
+<button class="text-primary font-label-sm text-label-sm uppercase tracking-wide hover:underline">View All</button>
+</div>
+<div class="flex flex-col gap-4 flex-grow">
+<!-- List Item 1 -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container transition-colors border border-transparent hover:border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed font-bold">AS</div>
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-background">Astronomy Society</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">24 Events hosted</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-body-md text-body-md font-bold text-on-background">3,204</div>
+<div class="font-label-sm text-label-sm text-secondary">Reg.</div>
+</div>
+</div>
+<div class="w-full h-px bg-outline-variant opacity-50"></div>
+<!-- List Item 2 -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container transition-colors border border-transparent hover:border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold">CC</div>
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-background">Coding Club</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">18 Events hosted</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-body-md text-body-md font-bold text-on-background">2,850</div>
+<div class="font-label-sm text-label-sm text-secondary">Reg.</div>
+</div>
+</div>
+<div class="w-full h-px bg-outline-variant opacity-50"></div>
+<!-- List Item 3 -->
+<div class="flex items-center justify-between p-3 rounded-lg hover:bg-surface-container transition-colors border border-transparent hover:border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold">MC</div>
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-background">Music Collective</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">12 Events hosted</p>
+</div>
+</div>
+<div class="text-right">
+<div class="font-body-md text-body-md font-bold text-on-background">1,940</div>
+<div class="font-label-sm text-label-sm text-secondary">Reg.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer (Using JSON schema as requested, despite typical dashboard layouts. Ensures compliance) -->
+<footer class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-gutter py-xl w-full max-w-container-max mx-auto mt-auto border-t border-outline-variant bg-surface-container-lowest">
+<span class="font-headline-md text-headline-md italic text-on-surface-variant mb-4 md:mb-0">© 2024 Convene. Where campus comes together.</span>
+<div class="flex flex-wrap gap-4 justify-center">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline transition-all cursor-pointer" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline transition-all cursor-pointer" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline transition-all cursor-pointer" href="#">Campus Partners</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline transition-all cursor-pointer" href="#">Support</a>
+</div>
+</footer>
+</main>
+<!-- Chart.js Initialization -->
+<script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Colors from theme config
+            const primaryColor = '#6F2B46'; // primary-container (Wine)
+            const primaryLight = '#d7c1c6'; // outline-variant (Soft pinkish)
+            const accentColor = '#cdaa6e'; // on-tertiary-container (Soft Gold)
+            const textColor = '#524347'; // on-surface-variant
+            const gridColor = '#e4e2e1'; // surface-variant
+            
+            // Default font settings for charts
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = textColor;
+
+            // Bar Chart: Event Popularity
+            const barCtx = document.getElementById('categoryBarChart').getContext('2d');
+            new Chart(barCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Academic', 'Social', 'Arts', 'Sports', 'Workshops', 'Career'],
+                    datasets: [{
+                        label: 'Registrations',
+                        data: [4500, 3200, 2100, 1800, 1500, 950],
+                        backgroundColor: primaryColor,
+                        borderRadius: 6,
+                        barPercentage: 0.6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1b1c1c',
+                            titleFont: { family: "'Inter', sans-serif", size: 13 },
+                            bodyFont: { family: "'Inter', sans-serif", size: 12 },
+                            padding: 12,
+                            cornerRadius: 8,
+                            displayColors: false,
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: gridColor, drawBorder: false },
+                            ticks: { font: { size: 12 } }
+                        },
+                        x: {
+                            grid: { display: false, drawBorder: false },
+                            ticks: { font: { size: 12 } }
+                        }
+                    }
+                }
+            });
+
+            // Donut Chart: Attendance
+            const donutCtx = document.getElementById('attendanceDonutChart').getContext('2d');
+            new Chart(donutCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Attended', 'No-show'],
+                    datasets: [{
+                        data: [68, 32],
+                        backgroundColor: [primaryColor, primaryLight],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { display: false }, // Custom legend is built in HTML
+                        tooltip: {
+                            backgroundColor: '#1b1c1c',
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.label + ': ' + context.raw + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body></html>

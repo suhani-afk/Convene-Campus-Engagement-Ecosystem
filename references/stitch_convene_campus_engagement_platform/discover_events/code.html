@@ -1,0 +1,326 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Discover Events - Convene</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#FCFBF8",
+                      "surface": "#FCFBF8",
+                      "surface-container": "#F8F4EC",
+                      "surface-container-low": "#F8F4EC",
+                      "surface-container-lowest": "#FFFFFF",
+                      "surface-container-high": "#E8E3D8",
+                      "primary": "#6F2B46",
+                      "on-primary": "#ffffff",
+                      "primary-container": "#6F2B46",
+                      "on-primary-container": "#ffffff",
+                      "secondary": "#C9A66B",
+                      "on-surface": "#2B2B2B",
+                      "on-surface-variant": "#4a4a4a",
+                      "on-background": "#2B2B2B",
+                      "outline-variant": "#E0DCD3",
+                      "outline": "#C9A66B",
+                      "error": "#ba1a1a",
+                      "tertiary-container": "#F8F4EC",
+                      "secondary-container": "#F8F4EC",
+                      "inverse-surface": "#2B2B2B",
+                      "inverse-on-surface": "#FCFBF8",
+                      "primary-fixed": "#6F2B46",
+                      "secondary-fixed-dim": "#C9A66B"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "xl": "32px",
+                      "lg": "24px",
+                      "gutter": "24px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "64px",
+                      "xxl": "48px",
+                      "sm": "8px",
+                      "container-max": "1200px"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Playfair Display"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Playfair Display"
+                      ],
+                      "display-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Playfair Display"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.03em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background antialiased pt-16">
+<!-- Top Navigation (From JSON) -->
+<nav class="bg-surface dark:bg-inverse-surface fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 max-w-container-max mx-auto border-b border-outline-variant dark:border-outline flat no shadows">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-semibold text-primary dark:text-primary-fixed">Convene</span>
+</div>
+<div class="hidden md:flex flex-1 max-w-md mx-md relative">
+<!-- Search bar on left logic represented here visually in layout -->
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-md font-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search events..." type="text">
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-xl">
+<!-- Mobile Search (Visible only on small screens) -->
+<div class="md:hidden mb-lg relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-full text-body-md font-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search events..." type="text">
+</div>
+<header class="mb-xl">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-sm">Discover Events</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Find academic, social, and cultural events across campus.</p>
+</header>
+<!-- Filter Chips -->
+<div class="flex flex-wrap gap-sm mb-xl">
+<button class="px-4 py-2 bg-primary text-on-primary font-label-md text-label-md rounded-full border border-primary hover:bg-primary/90 transition-colors">Popular</button>
+<button class="px-4 py-2 bg-surface-container text-on-surface-variant font-label-md text-label-md rounded-full border border-outline-variant hover:bg-surface-container-high transition-colors">Newest</button>
+<button class="px-4 py-2 bg-surface-container text-on-surface-variant font-label-md text-label-md rounded-full border border-outline-variant hover:bg-surface-container-high transition-colors">Free</button>
+<button class="px-4 py-2 bg-surface-container text-on-surface-variant font-label-md text-label-md rounded-full border border-outline-variant hover:bg-surface-container-high transition-colors">Workshops</button>
+<button class="px-4 py-2 bg-surface-container text-on-surface-variant font-label-md text-label-md rounded-full border border-outline-variant hover:bg-surface-container-high transition-colors">Hackathons</button>
+<button class="px-4 py-2 bg-surface-container text-on-surface-variant font-label-md text-label-md rounded-full border border-outline-variant hover:bg-surface-container-high transition-colors">Cultural</button>
+<button class="px-4 py-2 bg-surface-container text-on-surface-variant font-label-md text-label-md rounded-full border border-outline-variant hover:bg-surface-container-high transition-colors">Sports</button>
+<button class="px-4 py-2 bg-surface-container text-on-surface-variant font-label-md text-label-md rounded-full border border-outline-variant hover:bg-surface-container-high transition-colors">Volunteering</button>
+</div>
+<!-- Bento Grid Categories -->
+<section class="mb-xxl">
+<h2 class="font-headline-lg md:font-headline-lg text-headline-lg mb-lg text-on-surface">Browse by Category</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Large Feature Card -->
+<div class="md:col-span-2 relative h-64 rounded-xl overflow-hidden group cursor-pointer border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A wide panoramic shot of a modern, well-lit university auditorium filled with students attending a high-profile guest lecture. The room features warm wood acoustic paneling and sleek white seating, bathed in soft, natural daylight. The aesthetic is clean, academic, and premium, evoking a sense of intellectual curiosity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2tLTX16YnMoTUJYdun6UYqLDkTPj_4MGcSvCmKwDkZpS99sHo5xYcvaFKPBpiKXDaNz_oln0eNksu1PoLBzDV3HY0nOYRDAM46wRgXLuPtyMFTjgAOLDp177w_KZ2w0L-GRoRoH8YzEsze81u5etNd7GITQvueHpAm-eno5lkTGujQioioJFcmYy2Fi_zmaGUDd1yTpLHgOugp-WByboU3IQGtPmYUQ-GBxus5AIliHWfG1Nr2LVz">
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-lg w-full">
+<span class="inline-block px-3 py-1 mb-2 bg-primary/90 backdrop-blur-md text-on-primary font-label-sm text-label-sm rounded-full border border-primary/30">Academic</span>
+<h3 class="font-headline-md text-headline-md text-surface-container-lowest">Lectures &amp; Seminars</h3>
+</div>
+</div>
+<!-- Square Card -->
+<div class="relative h-64 rounded-xl overflow-hidden group cursor-pointer border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A vibrant outdoor campus festival taking place on a lush green lawn. Students are gathered around modern white pop-up tents, chatting and enjoying the sunny weather. The scene is bright, energetic, and clean, highlighting a strong sense of community and social engagement in a premium academic setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvhxDr2tyIjnRaMc_SgIUY2jg55kWMn9Mltx0saNIX-QFC9Pb-EbC5T4yQ4UuOrvdMcacYyNhUTym4rVOS6ykpLNszxDq5ydqMnEFETkR4Lux6kLRk73eQQTPDu5DyCFRxJiKmaVhK6KMLJsuMg1ZAZNA85GDxbfPnl3qw8oOumByw2yvLRtyhp9zwuEpC31_8fmurGz0vELvfpJe0sQU1XWezeXo6PdnBc5zgP9yLUpHM5WkD3ZVe">
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-lg w-full">
+<span class="inline-block px-3 py-1 mb-2 bg-secondary/90 backdrop-blur-md text-on-surface font-label-sm text-label-sm rounded-full border border-secondary/30">Social</span>
+<h3 class="font-headline-md text-headline-md text-surface-container-lowest">Campus Life</h3>
+</div>
+</div>
+</div>
+</section>
+<!-- Events Grid -->
+<section>
+<div class="flex justify-between items-end mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Upcoming Events</h2>
+<a class="font-label-md text-label-md text-primary hover:text-primary/80 transition-colors flex items-center gap-xs" href="#">
+                    View all <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<!-- Event Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col group hover:shadow-[0_4px_12px_rgba(43,43,43,0.08)] transition-all duration-300 hover:border-primary">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A close-up view of a sleek modern robotics laboratory. A robotic arm sits on a clean white workbench, surrounded by neatly organized tools and blueprints. The lighting is crisp and cool, emphasizing precision and technological advancement. The overall composition is minimalist and highly professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPgnLnSxIiL9Z9U84s8HRxtfvuNoKfMrsxpr6plHq3xTi3CmfaTv7GBmZllxchEfxzmHMedvm2Q4jV7ikPEgPc9bkWJmpZ6XLlnPQgRIpUFSNmOZJLGlmETvy0OQqE5Gb_6AqJNKMoSAp9SKF1jy_SJ96ZOYiRgjel59_SYYxf0eaZYZ6MlmZcO0EAfAxt5MU-j28RXc6Mdkv0Fj3bqctiSwPDQRPD5ek91UapNqlnfJjrg8l4COqx">
+<div class="absolute top-4 right-4 bg-surface-container-lowest/90 backdrop-blur-sm px-3 py-2 rounded-lg text-center shadow-sm border border-outline-variant">
+<span class="block font-label-sm text-label-sm text-primary uppercase">Oct</span>
+<span class="block font-headline-md text-headline-md text-on-surface leading-none">12</span>
+</div>
+</div>
+<div class="p-md flex-1 flex flex-col">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-1 bg-surface-container text-primary font-label-sm text-label-sm rounded-md border border-outline-variant">Workshop</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-secondary">schedule</span> 2:00 PM</span>
+</div>
+<h3 class="font-headline-md text-[20px] text-on-surface mb-2 font-semibold">Introduction to Machine Learning Models</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4 line-clamp-2">Learn the basics of building and training ML models in this hands-on session.</p>
+<div class="mt-auto flex justify-between items-center pt-4 border-t border-outline-variant/50">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-secondary">location_on</span> Tech Hub Room 302</span>
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center text-secondary hover:text-primary hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Event Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col group hover:shadow-[0_4px_12px_rgba(43,43,43,0.08)] transition-all duration-300 hover:border-primary">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="An expansive, brightly lit campus art gallery featuring contemporary abstract paintings on pristine white walls. A few students are silhouetted in the background, observing the art. The space feels airy, sophisticated, and culturally rich, adhering to a minimalist editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMVu6D_YVkgJXmjyq2fOXK1_RPH9dPdvDhDG6QUTCCW5v06n3Uojf1HIlEQQIJvN15wo26XJQG95s4JNCoH9wYZZCFwx_P5qC8ZM5s0R6idVNuayJb_9CiitvUmkSJozNBGH1dgj1D2BkhzjaZ9MGdMbnTsdqft_rK9zPe-B2RTv_RSZLno9hvUNvctEE0tOG7Lx6QcUrC22LgmZxNHCFKra39Iahfl9sZLdwwmosGoLbe5h-4dVXh">
+<div class="absolute top-4 right-4 bg-surface-container-lowest/90 backdrop-blur-sm px-3 py-2 rounded-lg text-center shadow-sm border border-outline-variant">
+<span class="block font-label-sm text-label-sm text-primary uppercase">Oct</span>
+<span class="block font-headline-md text-headline-md text-on-surface leading-none">15</span>
+</div>
+</div>
+<div class="p-md flex-1 flex flex-col">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-1 bg-surface-container text-secondary font-label-sm text-label-sm rounded-md border border-outline-variant">Cultural</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-secondary">schedule</span> 6:30 PM</span>
+</div>
+<h3 class="font-headline-md text-[20px] text-on-surface mb-2 font-semibold">Fall Semester Art Exhibition Opening</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4 line-clamp-2">Join us for the grand opening of the student fine arts exhibition featuring works from senior students.</p>
+<div class="mt-auto flex justify-between items-center pt-4 border-t border-outline-variant/50">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-secondary">location_on</span> Main Gallery</span>
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center text-secondary hover:text-primary hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Event Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col group hover:shadow-[0_4px_12px_rgba(43,43,43,0.08)] transition-all duration-300 hover:border-primary">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A wide shot of a modern, eco-friendly campus greenhouse bathed in golden hour sunlight. Rows of lush green plants are visible through clean glass panes. The environment looks serene, organized, and dedicated to sustainable practices, fitting perfectly with a clean, light-mode design language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdooEiqcLb4h6yBQF8rreFD_JnuEPrSt_BvUAFtpY4oy2B8tit-WN8RrtppYhPJnWwvzNK7_23g-yMNK0LfVc-lveCUmtVHQBt5tgH8vPBuHAeygMEPzwS_pWWS0K5yy0jPOqb30hZsx4c1eymwNtX_n5Zx24m_JJF9mHafoHV4KAlO35lGDWGLHk8JYzy83G_zz2ldk-YchEtThNEwFHMktY9aFQgaO26kZLnm2Oz3dy68jOMV83n">
+<div class="absolute top-4 right-4 bg-surface-container-lowest/90 backdrop-blur-sm px-3 py-2 rounded-lg text-center shadow-sm border border-outline-variant">
+<span class="block font-label-sm text-label-sm text-primary uppercase">Oct</span>
+<span class="block font-headline-md text-headline-md text-on-surface leading-none">18</span>
+</div>
+</div>
+<div class="p-md flex-1 flex flex-col">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-1 bg-surface-container text-primary font-label-sm text-label-sm rounded-md border border-outline-variant">Volunteering</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-secondary">schedule</span> 9:00 AM</span>
+</div>
+<h3 class="font-headline-md text-[20px] text-on-surface mb-2 font-semibold">Campus Community Garden Restoration</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4 line-clamp-2">Help us prepare the community garden for the upcoming winter season. Tools provided.</p>
+<div class="mt-auto flex justify-between items-center pt-4 border-t border-outline-variant/50">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-secondary">location_on</span> South Campus Garden</span>
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center text-secondary hover:text-primary hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (From JSON) -->
+<footer class="bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline full-width mt-xxl flat no shadows">
+<div class="w-full py-xl px-gutter flex flex-col md:flex-row justify-between items-center gap-md max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md text-primary dark:text-primary-fixed">
+                Convene
+            </div>
+<nav class="flex flex-wrap justify-center gap-md">
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-container-low hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-container-low hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-colors duration-200" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-container-low hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-colors duration-200" href="#">Help Center</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-container-low hover:text-primary dark:hover:text-primary-fixed underline decoration-primary/30 transition-colors duration-200" href="#">Contact Us</a>
+</nav>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+                © 2024 Convene Campus. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

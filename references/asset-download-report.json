@@ -1,0 +1,69 @@
+{
+  "manifest": {
+    "create_new_event": [],
+    "discover_events": [
+      "/design/discover_events-0.webp",
+      "/design/discover_events-1.webp",
+      "/design/discover_events-2.webp",
+      "/design/discover_events-3.webp",
+      "/design/discover_events-4.webp"
+    ],
+    "event_analytics": [
+      "/design/event_analytics-0.webp"
+    ],
+    "event_details": [
+      "/design/event_details-0.webp",
+      "/design/event_details-1.webp",
+      "/design/event_details-2.webp"
+    ],
+    "event_manager": [
+      "/design/event_manager-0.webp",
+      "/design/event_manager-1.webp",
+      "/design/event_manager-2.webp"
+    ],
+    "my_events": [
+      "/design/my_events-0.webp",
+      "/design/my_events-1.webp"
+    ],
+    "notifications_settings": [],
+    "organizer_overview": [
+      "/design/organizer_overview-0.webp"
+    ],
+    "platform_states": [
+      "/design/platform_states-0.webp",
+      "/design/platform_states-1.webp"
+    ],
+    "registration_management": [
+      "/design/registration_management-0.webp",
+      "/design/registration_management-1.webp",
+      "/design/registration_management-2.webp",
+      "/design/registration_management-3.webp"
+    ],
+    "registration_ticket": [
+      "/design/registration_ticket-0.webp"
+    ],
+    "student_dashboard": [
+      "/design/student_dashboard-0.webp",
+      "/design/student_dashboard-1.webp",
+      "/design/student_dashboard-2.webp",
+      "/design/student_dashboard-3.webp"
+    ],
+    "student_profile": [
+      "/design/student_profile-0.webp",
+      "/design/student_profile-1.webp",
+      "/design/student_profile-2.webp"
+    ],
+    "system_administration": [
+      "/design/system_administration-0.webp",
+      "/design/system_administration-1.webp"
+    ],
+    "team_permissions": [
+      "/design/team_permissions-0.webp",
+      "/design/team_permissions-1.webp",
+      "/design/team_permissions-2.webp",
+      "/design/team_permissions-3.webp",
+      "/design/team_permissions-4.webp"
+    ]
+  },
+  "failures": []
+}

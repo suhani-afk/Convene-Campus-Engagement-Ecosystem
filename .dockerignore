@@ -1,4 +1,12 @@
-node_modules
+**/node_modules
+**/.next
+**/.next-browser
+**/.env
+**/.env.local
+app/data
+app/test-results
+app/playwright-report
 .git
-.gitignore
-docs
+frontend
+backend
+design
