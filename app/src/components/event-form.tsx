@@ -6,6 +6,7 @@ import { LoaderCircle, Save, ArrowUpRight, ArrowLeft } from "lucide-react";
 import { UploadField, perform } from "./actions";
 import { dateValue } from "@/lib/time";
 import type { EventRecord } from "@/lib/queries";
+import { eventDescription } from "@/lib/event-copy";
 function localInput(value?: string) {
   if (!value) return "";
   const p = new Intl.DateTimeFormat("sv-SE", {
@@ -111,7 +112,7 @@ export function EventForm({
               required
               minLength={20}
               maxLength={10000}
-              defaultValue={event?.description}
+              defaultValue={eventDescription(event?.description)}
               rows={5}
               placeholder="What can attendees look forward to?"
             />

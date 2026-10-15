@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { dateLabel, timeLabel, registrationState } from "@/lib/time";
 import type { EventRecord } from "@/lib/queries";
+import { eventDescription } from "@/lib/event-copy";
 export function Logo() {
   return (
     <Link href="/events" className="logo" aria-label="Convene home">
@@ -167,7 +168,7 @@ export function EventCard({ event }: { event: EventRecord }) {
         <h3>
           <Link href={`/events/${event.id}`}>{event.title}</Link>
         </h3>
-        <p className="clamp-2">{event.description}</p>
+        <p className="clamp-2">{eventDescription(event.description)}</p>
         <div className="card-foot">
           <span className="meta">
             <MapPin size={15} />

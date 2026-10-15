@@ -15,6 +15,7 @@ import { dateLabel, timeLabel, registrationState } from "@/lib/time";
 import { Breadcrumb, EventImage, Badge, Notice } from "@/components/ui";
 import { ActionButton } from "@/components/actions";
 import { TrackEventView } from "@/components/view-event";
+import { eventDescription } from "@/lib/event-copy";
 export default async function EventDetails({
   params,
 }: {
@@ -62,7 +63,7 @@ export default async function EventDetails({
         <div className="stack">
           <section className="panel">
             <h2>About the Event</h2>
-            <p className="prose">{event.description}</p>
+            <p className="prose">{eventDescription(event.description)}</p>
             {event.requirements && (
               <>
                 <hr className="rule" />
