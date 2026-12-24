@@ -8,6 +8,7 @@ import { requestOrganization, administer } from "../../src/lib/management";
 import { saveEvent } from "../../src/lib/events";
 import { registerForEvent } from "../../src/lib/registrations";
 import { dateLabel } from "../../src/lib/time";
+import { seedGrowth } from "../../scripts/seed-growth";
 let owner: Actor,
   student: Actor,
   other: Actor,
@@ -70,6 +71,7 @@ test.beforeAll(async () => {
     status: "published",
   });
   mkdirSync("test-results/screenshots", { recursive: true });
+  await transaction((db) => seedGrowth(db));
 });
 async function login(page: Page, actor: Actor) {
   await page.goto("/login");
@@ -77,8 +79,9 @@ async function login(page: Page, actor: Actor) {
   await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page).toHaveURL(/\/dashboard/);
+  const current = await read((db) => getActor(db, actor.authId));
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    actor.name,
+    current.name.split(" ")[0],
   );
 }
 async function imagesAreValid(page: Page) {
@@ -201,13 +204,38 @@ test("login, registration, private ticket QR/calendar, profile and logout work e
     `/api/tickets/${ticketId}/calendar`,
   );
   expect(await calendar.text()).toContain("BEGIN:VCALENDAR");
+
   await page.goto("/profile");
-  await page
-    .getByLabel("Profile image", { exact: true })
-    .setInputFiles("public/design/discover_events-2.webp");
+
+  const fileInput = page.getByLabel("Profile image", { exact: true });
+  const chooseImageButton = page.getByRole("button", {
+    name: "Choose an image",
+  });
+
+  await expect(chooseImageButton).toBeVisible();
+  await chooseImageButton.click();
+
+  const uploadResponsePromise = page.waitForResponse(
+    (response) =>
+      response.url().includes("/api/uploads") &&
+      response.request().method() === "POST",
+  );
+
+  await fileInput.setInputFiles("public/design/discover_events-2.webp");
+
+  const uploadResponse = await uploadResponsePromise;
+  console.log("Upload response status:", uploadResponse.status());
+
+  expect(
+    uploadResponse.ok(),
+    `Image upload failed: ${await uploadResponse.text()}`,
+  ).toBeTruthy();
+
   const preview = page.getByAltText("Uploaded preview");
   await expect(preview).toBeVisible();
+
   const uploadedUrl = (await preview.getAttribute("src"))!;
+
   await page.getByLabel("Display name").fill("Updated Browser Student");
   await page.getByRole("button", { name: "Save changes" }).click();
   await expect(
@@ -264,7 +292,7 @@ test("organizer event form, participant export, analytics, team and administrati
   await page
     .getByLabel("Event title *", { exact: true })
     .fill("Created Through Browser Form");
-  await page.getByLabel("Category *", { exact: true }).selectOption("Workshop");
+  await page.getByLabel("Category *", { exact: true }).selectOption("learning");
   await page
     .getByLabel("Description *", { exact: true })
     .fill(
@@ -393,4 +421,102 @@ test("HTTP mutations require a session, same-origin requests and server-side rol
       exact: false,
     }),
   ).toBeVisible();
+});
+
+test("journey, passport, grove, opportunities and calendar preserve responsive private workflows", async ({
+  page,
+}) => {
+  await login(page, student);
+  await page.goto("/passport");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  const origin = { Origin: "http://127.0.0.1:3100" };
+  const added = await page.request.post("/api/growth/experience", {
+    headers: origin,
+    data: {
+      title: "My inclusive campus prototype",
+      category_id: "technology",
+      format: "Project",
+      role: "contributor",
+      occurred_at: new Date(Date.now() - 86400000).toISOString(),
+      responsibilities: "Designed and tested accessible navigation",
+      skills: "design,programming",
+    },
+  });
+  expect(added.ok()).toBeTruthy();
+  await page.reload();
+  await expect(
+    page.getByText("My inclusive campus prototype", { exact: true }),
+  ).toBeVisible();
+  const recs = await page.request.get(
+    "/api/growth/recommendations?userId=someone-else",
+  );
+  expect(recs.ok()).toBeTruthy();
+  expect(
+    (await recs.json()).cards.every(
+      (c: { reasons: string[] }) => c.reasons.length > 0,
+    ),
+  ).toBeTruthy();
+  const ics = await page.request.get("/api/growth/calendar.ics");
+  expect(ics.ok()).toBeTruthy();
+  expect(await ics.text()).toContain("BEGIN:VCALENDAR");
+  for (const route of [
+    "journey",
+    "passport",
+    "grove",
+    "recommendations",
+    "opportunities",
+    "projects",
+    "showcase",
+    "leaderboards",
+    "calendar",
+  ]) {
+    await page.goto(`/${route}`);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await page.screenshot({
+      path: `test-results/screenshots/${route}-desktop.png`,
+      fullPage: true,
+    });
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBeTruthy();
+    await page.screenshot({
+      path: `test-results/screenshots/${route}-mobile.png`,
+      fullPage: true,
+    });
+    await page.setViewportSize({ width: 1280, height: 800 });
+  }
+  await page.goto("/journey");
+  await page
+    .getByRole("button", { name: "Tech Playground", exact: true })
+    .click();
+  await page
+    .getByLabel("Skills you want to explore")
+    .fill("design, storytelling");
+  const saving = page.waitForResponse(
+    (r) =>
+      r.url().includes("/api/actions/growth-preferences") &&
+      r.request().method() === "POST",
+  );
+  await page.getByRole("button", { name: "Save journey preferences" }).click();
+  expect((await saving).ok()).toBeTruthy();
+  await expect(
+    page.getByRole("button", { name: "Tech Playground", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+
+  await expect(page.getByLabel("Skills you want to explore")).toHaveValue(
+    "design, storytelling",
+  );
+  await expect(page.getByRole('heading',{name:'Sample journeys'})).toHaveCount(0);
+  await expect(page.locator('a[href^="/demo/"]')).toHaveCount(0);
+  await page.getByRole('button',{name:'Timeline',exact:true}).click();
+  await expect(page.locator('.journey-mini-timeline')).toBeVisible();
+  await page.getByRole('button',{name:'Availability',exact:true}).click();
+  await expect(page.getByLabel('Maximum commitment (minutes)')).toBeVisible();
+  await page.getByRole('button',{name:'Sharing',exact:true}).click();
+  await expect(page.getByLabel('Enable my shared portfolio (only entries I choose will appear)')).toBeVisible();
+
 });

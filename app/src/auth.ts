@@ -7,6 +7,39 @@ import { getActor } from "@/lib/authorization";
 export const { handlers, auth, signIn, signOut } = NextAuth({
   secret: process.env.AUTH_SECRET,
   trustHost: true,
+  ...(process.env.CONVENE_LOCAL_DEMO === "1"
+    ? {
+        cookies: {
+          sessionToken: {
+            name: "convene-demo.session-token",
+            options: {
+              httpOnly: true,
+              sameSite: "lax" as const,
+              path: "/",
+              secure: false,
+            },
+          },
+          csrfToken: {
+            name: "convene-demo.csrf-token",
+            options: {
+              httpOnly: true,
+              sameSite: "lax" as const,
+              path: "/",
+              secure: false,
+            },
+          },
+          callbackUrl: {
+            name: "convene-demo.callback-url",
+            options: {
+              httpOnly: true,
+              sameSite: "lax" as const,
+              path: "/",
+              secure: false,
+            },
+          },
+        },
+      }
+    : {}),
   session: { strategy: "jwt", maxAge: 86400 },
   pages: { signIn: "/login", error: "/login" },
   providers: [

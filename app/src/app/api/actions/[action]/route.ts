@@ -30,6 +30,7 @@ import {
 } from "@/lib/management";
 import { AppError } from "@/lib/errors";
 import { rateLimit } from "@/lib/rate-limit";
+import { growthMutation } from "@/lib/growth";
 export const runtime = "nodejs";
 export async function POST(
   request: Request,
@@ -86,7 +87,10 @@ export async function POST(
     } else {
       const actor = await requireActor();
       await rateLimit(`action:${actor.authId}`, 120, 60000);
-      if (action === "register-event") {
+      if (action.startsWith("growth-")) {
+        const result = await growthMutation(actor, action.slice(7), data);
+        redirect = result.redirect;
+      } else if (action === "register-event") {
         const v = z.object({ eventId: z.string().uuid() }).parse(data);
         const result = await registerForEvent(actor, v.eventId);
         redirect = `/tickets/${result.ticketId}`;

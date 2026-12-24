@@ -5,6 +5,7 @@ const database = `file:${resolve("test-results/browser-qa.db")}`;
 process.env.DATABASE_URL = database;
 export default defineConfig({
   testDir: "./tests/browser",
+  outputDir: "./test-results/browser",
   fullyParallel: false,
   workers: 1,
   timeout: 120000,

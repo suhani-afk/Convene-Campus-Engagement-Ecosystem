@@ -1,12 +1,15 @@
 node_modules/
 .next/
 .next-browser/
+.next-local-demo/
+.next-design-check/
 .env
 .env.*
 !.env.example
 app/data/
 app/src/generated/
 app/test-results/
+/test-results/
 app/playwright-report/
 app/tsconfig.tsbuildinfo
 app/next-env.d.ts

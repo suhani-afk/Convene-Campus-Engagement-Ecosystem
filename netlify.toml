@@ -1,7 +1,7 @@
-[build]
+﻿[build]
   base = "app"
   command = "npm run build"
-  publish = ".next"
+  publish = "app/.next"
 
 [build.environment]
   NODE_VERSION = "24.14.0"
@@ -14,3 +14,4 @@
 # Next.js routes are deployed as serverless functions by Netlify's adapter.
 # DATABASE_URL, AUTH_SECRET, AUTH_URL and UPLOAD_STORAGE belong in Netlify's
 # environment settings (available to Functions), never in this file.
+

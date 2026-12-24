@@ -10,7 +10,12 @@ import {
 } from "./authorization";
 import { fail } from "./errors";
 import { epoch } from "./time";
+import { categories as experienceCategories, categoryId } from "./categories";
 export type EventRecord = {
+  format?: string;
+  skills?: string;
+  cost?: number;
+  minutes?: number;
   id: string;
   title: string;
   description: string;
@@ -39,6 +44,7 @@ export type EventRecord = {
   created_by: string;
 };
 export type RegistrationRecord = {
+  user_id?: string;
   id: string;
   status: string;
   registered_at: string;
@@ -57,7 +63,7 @@ export type RegistrationRecord = {
   email?: string;
   is_demo?: number;
 };
-const selectEvent = `SELECT e.*,o.name organization_name,o.college_id,o.is_demo,c.name college_name,v.name venue_name,v.location,COALESCE(s.visibility,'public') visibility,COALESCE(s.moderation,'allowed') moderation,COALESCE(s.requirements,'') requirements,s.department,s.min_year,(SELECT COUNT(*) FROM registrations r WHERE r.event_id=e.id AND r.status='confirmed') confirmed_count FROM events e JOIN organizations o ON o.id=e.organization_id JOIN colleges c ON c.id=o.college_id LEFT JOIN venues v ON v.id=e.venue_id LEFT JOIN event_settings s ON s.event_id=e.id`;
+const selectEvent = `SELECT e.*,m.format,m.skills,m.cost,m.minutes,o.name organization_name,o.college_id,o.is_demo,c.name college_name,v.name venue_name,v.location,COALESCE(s.visibility,'public') visibility,COALESCE(s.moderation,'allowed') moderation,COALESCE(s.requirements,'') requirements,s.department,s.min_year,(SELECT COUNT(*) FROM registrations r WHERE r.event_id=e.id AND r.status='confirmed') confirmed_count FROM events e JOIN organizations o ON o.id=e.organization_id JOIN colleges c ON c.id=o.college_id LEFT JOIN venues v ON v.id=e.venue_id LEFT JOIN event_settings s ON s.event_id=e.id LEFT JOIN growth_event_meta m ON m.event_id=e.id`;
 const visible = `e.status='published' AND o.is_approved=1 AND COALESCE(s.moderation,'allowed')='allowed'`;
 const timeSql = (field: string) =>
   isPostgres()
@@ -96,7 +102,7 @@ export async function lookupData() {
     colleges,
     organizations,
     venues,
-    categories: categories.map((c) => c.category),
+    categories: experienceCategories.map((c) => c[1]),
   };
 }
 export async function discoverEvents(
@@ -114,8 +120,16 @@ export async function discoverEvents(
     args.push(`%${filters.q.slice(0, 160).replace(/[\\%_]/g, "\\$&")}%`);
   }
   if (filters.category) {
-    parts.push("e.category=?");
-    args.push(filters.category);
+    const stored = await query<{ category: string }[]>(
+      "SELECT DISTINCT category FROM events",
+    );
+    const compatible = stored
+      .filter((c) => categoryId(c.category) === categoryId(filters.category!))
+      .map((c) => c.category);
+    parts.push(
+      `e.category IN (${compatible.length ? compatible.map(() => "?").join(",") : "?"})`,
+    );
+    args.push(...(compatible.length ? compatible : [filters.category]));
   }
   if (filters.college) {
     parts.push("o.college_id=?");
@@ -318,7 +332,7 @@ export async function eventParticipants(
     );
     const rows = (await db
       .prepare(
-        `SELECT r.id,r.status,r.registered_at,u.display_name,u.email,u.is_demo,t.id ticket_id,a.checked_in_at FROM registrations r JOIN users u ON u.id=r.user_id LEFT JOIN tickets t ON t.registration_id=r.id LEFT JOIN attendance a ON a.ticket_id=t.id WHERE ${where} ORDER BY r.registered_at DESC LIMIT ? OFFSET ?`,
+        `SELECT r.id,r.user_id,r.status,r.registered_at,u.display_name,u.email,u.is_demo,t.id ticket_id,a.checked_in_at FROM registrations r JOIN users u ON u.id=r.user_id LEFT JOIN tickets t ON t.registration_id=r.id LEFT JOIN attendance a ON a.ticket_id=t.id WHERE ${where} ORDER BY r.registered_at DESC LIMIT ? OFFSET ?`,
       )
       .all(
         ...params,

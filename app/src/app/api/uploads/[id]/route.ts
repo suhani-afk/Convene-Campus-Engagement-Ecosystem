@@ -27,6 +27,7 @@ export async function GET(
         )
         .get(`/api/uploads/${id}`, actor?.collegeId || "");
       let staffAccess = false;
+      const projectCover = await db.prepare("SELECT p.id FROM growth_projects p LEFT JOIN growth_members m ON m.project_id=p.id AND m.user_id=? WHERE p.cover_url=? AND p.moderation='allowed' AND (m.user_id IS NOT NULL OR (p.published=1 AND (p.visibility='public' OR (p.visibility='campus' AND p.college_id=?)))) LIMIT 1").get(actor?.profileId || "", `/api/uploads/${id}`, actor?.collegeId || "");
       if (actor)
         for (const e of await db
           .prepare("SELECT organization_id FROM events WHERE poster_url=?")
@@ -43,7 +44,7 @@ export async function GET(
           } catch {}
         }
       fail(
-        row.owner_id === actor?.authId || publicEvent || staffAccess,
+        row.owner_id === actor?.authId || publicEvent || staffAccess || projectCover,
         "Image not found.",
         404,
       );

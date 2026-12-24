@@ -29,14 +29,17 @@ export async function migrate(path = databasePath) {
   const pending = folders.filter(
     (name) => !history.some((h) => h.migration_name === name),
   );
+  const equivalentChecksum = (name, expected) => {
+    const sql = readFileSync(`prisma/migrations/${name}/migration.sql`, "utf8");
+    const lf = sql.replace(/\r\n/g, "\n");
+    return [sql, lf, lf.replace(/\n/g, "\r\n")].some(
+      (value) => createHash("sha256").update(value).digest("hex") === expected,
+    );
+  };
   for (const h of history) {
     if (
       folders.includes(h.migration_name) &&
-      createHash("sha256")
-        .update(
-          readFileSync(`prisma/migrations/${h.migration_name}/migration.sql`),
-        )
-        .digest("hex") !== h.checksum
+      !equivalentChecksum(h.migration_name, h.checksum)
     )
       throw new Error(`Applied migration changed: ${h.migration_name}`);
   }

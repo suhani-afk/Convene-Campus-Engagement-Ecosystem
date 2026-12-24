@@ -46,6 +46,13 @@ import {
   removeUpload,
 } from "../src/lib/upload-storage";
 import { GET as health } from "../src/app/api/health/route";
+import {
+  growthMutation,
+  passport,
+  publicPortfolio,
+  groveData,
+} from "../src/lib/growth";
+import { recommendations } from "../src/lib/recommendations";
 
 const pg = new PGlite();
 const previous = process.env.DATABASE_URL;
@@ -330,6 +337,41 @@ test("Supabase upload operations keep objects private and surface failures", asy
     process.env.SUPABASE_URL = oldUrl;
     process.env.SUPABASE_SERVICE_ROLE_KEY = oldKey;
   }
+});
+
+test("PostgreSQL journey features preserve privacy, derived growth and recommendations", async () => {
+  const x = await growthMutation(student, "experience", {
+    title: "An independent campus prototype",
+    category_id: "technology",
+    format: "Project",
+    role: "contributor",
+    occurred_at: new Date(Date.now() - 86400000).toISOString(),
+  });
+  await assert.rejects(() => growthMutation(student, "verify", { id: x.id }));
+  await growthMutation(owner, "verify", { id: x.id });
+  await growthMutation(student, "preferences", {
+    interests: "technology",
+    roles: "contributor",
+    max_cost: 0,
+    max_minutes: 240,
+    available_days: "0,1,2,3,4,5,6",
+    portfolio_public: true,
+  });
+  assert.equal(
+    (await publicPortfolio(student.profileId)).experiences.length,
+    0,
+  );
+  await growthMutation(student, "experience-sharing", {
+    id: x.id,
+    shared: true,
+  });
+  assert.equal(
+    (await publicPortfolio(student.profileId)).experiences.length,
+    1,
+  );
+  assert((await passport(student)).experiences.some((e) => e.id === x.id));
+  assert((await groveData(student)).counts.technology >= 1);
+  assert((await recommendations(student)).cards.every((c) => c.reasons.length));
 });
 
 after(async () => {

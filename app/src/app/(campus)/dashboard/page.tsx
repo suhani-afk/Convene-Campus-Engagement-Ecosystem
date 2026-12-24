@@ -73,7 +73,9 @@ export default async function Dashboard() {
                 {next ? "Up next" : "Recommended for you"}
               </span>
               <h2>{featured.title}</h2>
-              <p className="clamp-2">{eventDescription(featured.description)}</p>
+              <p className="clamp-2">
+                {eventDescription(featured.description)}
+              </p>
               <div className="meta">
                 <CalendarDays size={17} />
                 {dateLabel(featured.starts_at)} ·{" "}

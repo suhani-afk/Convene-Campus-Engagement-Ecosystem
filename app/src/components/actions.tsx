@@ -164,6 +164,10 @@ export function UploadField({
     try {
       const body = new FormData();
       body.append("file", file);
+      body.append(
+        "purpose",
+        name.toLowerCase().includes("avatar") ? "avatar" : "poster",
+      );
       const r = await fetch("/api/uploads", { method: "POST", body });
       const data = await r.json();
       if (!r.ok) throw new Error(data.message);
@@ -222,10 +226,12 @@ export function UploadField({
     </div>
   );
 }
-export function PrintTicket() {
+export function PrintTicket({
+  label = "Print ticket",
+}: { label?: string } = {}) {
   return (
     <button className="btn secondary" onClick={() => window.print()}>
-      <Printer size={17} /> Print ticket
+      <Printer size={17} /> {label}
     </button>
   );
 }

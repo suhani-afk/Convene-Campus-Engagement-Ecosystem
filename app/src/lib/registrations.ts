@@ -250,7 +250,7 @@ export async function checkIn(
     );
     const t = await db
       .prepare(
-        "SELECT t.id,t.revoked_at,r.status,r.event_id,u.display_name FROM tickets t JOIN registrations r ON r.id=t.registration_id JOIN users u ON u.id=r.user_id WHERE t.public_code=? OR (t.public_code=? AND NOT EXISTS(SELECT 1 FROM ticket_credentials c WHERE c.ticket_id=t.id))",
+        "SELECT t.id,t.revoked_at,r.status,r.event_id,r.user_id,u.display_name FROM tickets t JOIN registrations r ON r.id=t.registration_id JOIN users u ON u.id=r.user_id WHERE t.public_code=? OR (t.public_code=? AND NOT EXISTS(SELECT 1 FROM ticket_credentials c WHERE c.ticket_id=t.id))",
       )
       .get(digest(credential), credential);
     fail(t && t.event_id === eventId, "Ticket is invalid for this event.", 404);
@@ -263,11 +263,20 @@ export async function checkIn(
       .prepare("SELECT checked_in_at FROM attendance WHERE ticket_id=?")
       .get(String(t.id));
     fail(!existing, `This ticket has already been checked in.`, 409);
+    const attendanceId = id();
     await db
       .prepare(
         "INSERT INTO attendance(id,ticket_id,checked_in_at,checked_in_by) VALUES(?,?,?,?)",
       )
-      .run(id(), String(t.id), now(), actor.profileId);
+      .run(attendanceId, String(t.id), now(), actor.profileId);
+    const { attendanceExperience } = await import("./growth");
+    await attendanceExperience(
+      db,
+      event,
+      String(t.user_id),
+      attendanceId,
+      actor.profileId,
+    );
     await audit(
       db,
       actor.profileId,

@@ -67,10 +67,7 @@ export default async function Events({
               <Link
                 className="category-tile"
                 href={url({
-                  category:
-                    lookups.categories.find((c) =>
-                      /seminar|academic/i.test(c),
-                    ) || "Workshop",
+                  category: "Workshop Junction",
                 })}
               >
                 <img
@@ -78,8 +75,8 @@ export default async function Events({
                   alt="Campus lecture hall"
                 />
                 <div>
-                  <span className="badge wine">Academic</span>
-                  <h3>Lectures &amp; Seminars</h3>
+                  <span className="badge wine">Learning</span>
+                  <h3>Workshop Junction</h3>
                   <p>
                     A fresh perspective starts here <ArrowUpRight size={17} />
                   </p>
@@ -99,7 +96,7 @@ export default async function Events({
                 />
                 <div>
                   <span className="badge gold">Community</span>
-                  <h3>Campus Life</h3>
+                  <h3>Culture Carnival</h3>
                   <p>
                     Find your people <ArrowUpRight size={17} />
                   </p>

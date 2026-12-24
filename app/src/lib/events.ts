@@ -9,6 +9,7 @@ import {
 import { eventSchema, uuid } from "./validation";
 import { epoch } from "./time";
 import { fail } from "./errors";
+import { categoryId } from "./categories";
 export async function saveEvent(
   actor: Actor,
   input: unknown,
@@ -128,6 +129,24 @@ export async function saveEvent(
       key,
       { status: v.status },
     );
+    await db
+      .prepare(
+        "INSERT INTO growth_event_meta(event_id,category_id,format,skills,cost,minutes) VALUES(?,?,?,?,?,?) ON CONFLICT(event_id) DO UPDATE SET category_id=excluded.category_id,format=excluded.format,skills=excluded.skills,cost=excluded.cost,minutes=excluded.minutes",
+      )
+      .run(
+        key,
+        categoryId(v.category),
+        v.format,
+        JSON.stringify(
+          v.skills
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean)
+            .slice(0, 20),
+        ),
+        v.cost,
+        v.minutes,
+      );
     return key;
   });
 }

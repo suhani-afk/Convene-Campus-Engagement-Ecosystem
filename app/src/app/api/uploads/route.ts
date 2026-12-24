@@ -12,6 +12,7 @@ import {
 import { fail } from "@/lib/errors";
 import { getActor } from "@/lib/authorization";
 import { rateLimit } from "@/lib/rate-limit";
+import { assertUploadQuota, uploadLimits } from "@/lib/upload-quota";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
   let savedPath: string | undefined;
@@ -43,22 +44,36 @@ export async function POST(request: Request) {
         (meta.pages || 1) === 1,
       "Choose a non-animated JPEG, PNG or WebP image.",
     );
-    const output = await image
+    const purpose = form.get("purpose") === "avatar" ? "avatar" : "poster";
+    let output = await image
       .rotate()
       .resize({
-        width: 1920,
-        height: 1920,
+        width: purpose === "avatar" ? 320 : 1280,
+        height: purpose === "avatar" ? 320 : 1280,
         fit: "inside",
         withoutEnlargement: true,
       })
-      .webp({ quality: 85 })
+      .webp({ quality: 76 })
       .toBuffer();
+    const target = Math.min(
+      uploadLimits().file,
+      purpose === "avatar" ? 50 * 1024 : 120 * 1024,
+    );
+    if (output.length > target)
+      output = await sharp(output)
+        .resize({
+          width: purpose === "avatar" ? 240 : 960,
+          withoutEnlargement: true,
+        })
+        .webp({ quality: 60 })
+        .toBuffer();
     const key = id(),
       filename = `${key}.webp`;
-    await saveUpload(filename, output);
-    savedPath = filename;
     await transaction(async (db) => {
       await getActor(db, actor.authId, actor.version);
+      await assertUploadQuota(db, actor.authId, output.length);
+      await saveUpload(filename, output);
+      savedPath = filename;
       await db
         .prepare(
           "INSERT INTO uploads(id,owner_id,filename,mime_type,size) VALUES(?,?,?,'image/webp',?)",

@@ -185,9 +185,7 @@ export default async function Admin({
                 <tr key={String(o.id)}>
                   <td>
                     <span className="title-cell">{String(o.name)}</span>
-                    <span className="small muted">
-                      {String(o.category)}
-                    </span>
+                    <span className="small muted">{String(o.category)}</span>
                   </td>
                   <td>{String(o.college_name)}</td>
                   <td>

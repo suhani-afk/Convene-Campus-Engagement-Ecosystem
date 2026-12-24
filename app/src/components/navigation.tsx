@@ -27,6 +27,7 @@ export function CampusNavigation() {
         ["/dashboard", "Dashboard"],
         ["/events", "Explore"],
         ["/my-events", "My Events"],
+        ["/journey", "My Journey"],
       ].map(([href, label]) => (
         <Link
           key={href}

@@ -2,7 +2,11 @@
 
 Next.js 16 App Router, React, TypeScript, Tailwind, Prisma 7, SQLite and Auth.js. The interface follows the supplied Stitch designs, including wine `#6F2B46`, Playfair Display/Inter, warm paper surfaces and editorial layouts.
 
+The current AWS demonstration at **https://40.192.35.106/** serves the isolated walkthrough data on the original HTTPS site and port. The earlier live database remains preserved; see the [AWS deployment and rollback guide](docs/AWS_DEPLOYMENT.md).
+
 ## Local setup
+
+For the isolated student/organizer/administrator presentation environment, follow the [local demo walkthrough](docs/LOCAL_DEMO_WALKTHROUGH.md). It runs on port 3001 with its own database, uploads, random credentials and session cookies; normal account data stays separate.
 
 Requires **Node.js 24 LTS** and npm. From the workspace:
 
@@ -19,6 +23,8 @@ Setup copies the source database **only when the active database is missing**, c
 Create your own account at `/signup`. **There are no default passwords or administrator credentials.** Fictional seeded profiles cannot sign in or be claimed by matching names/emails. New accounts start with their own private history.
 
 ## Implemented workflows
+
+The local experience extension adds My Journey, Experience Passport, Your Grove, explainable recommendations, opportunities, continuing projects/showcase, feedback, leaderboards and a calendar. Read [feature and verification instructions](docs/EXPERIENCE_PLATFORM.md) and the [measured runtime report](docs/RUNTIME_FOOTPRINT.md). From `app`, optional fictional samples are seeded with `npm run demo:growth`; no demo login accounts are created. This extension has not been deployed.
 
 - Student signup, Argon2id password login, Auth.js session cookies and logout, with current account status/session-version checks on protected requests.
 - Database-backed event discovery, search, college/organization/category/date filters, sorting and pagination; publication, approval, visibility and moderation checks.

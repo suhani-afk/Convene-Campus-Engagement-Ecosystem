@@ -9,6 +9,7 @@ import {
 import { PageHeading, Badge, EmptyState, Stat, Notice } from "@/components/ui";
 import { OrganizationSwitch } from "@/components/organization-switch";
 import { CheckInForm } from "@/components/check-in";
+import { FeedbackForm } from "@/components/growth-detail";
 import { dateLabel, timeLabel } from "@/lib/time";
 export const metadata = { title: "Registration Management" };
 export default async function Participants({
@@ -121,9 +122,7 @@ export default async function Participants({
               {result.rows.map((r) => (
                 <tr key={r.id}>
                   <td>
-                    <span className="title-cell">
-                      {r.display_name}
-                    </span>
+                    <span className="title-cell">{r.display_name}</span>
                     <span className="small muted">{r.email}</span>
                   </td>
                   <td>
@@ -187,6 +186,26 @@ export default async function Participants({
           )}
         </nav>
       )}
+      {selected &&
+        org.permissions.includes("events") &&
+        result?.rows.some(
+          (r) => r.checked_in_at && !r.is_demo && r.user_id !== actor.profileId,
+        ) && (
+          <details className="panel spacer">
+            <summary>Give feedback to an attendee</summary>
+            <FeedbackForm
+              type="event"
+              id={selected.id}
+              current={actor.profileId}
+              people={result.rows
+                .filter((r) => r.checked_in_at && !r.is_demo)
+                .map((r) => ({
+                  id: String(r.user_id),
+                  name: String(r.display_name),
+                }))}
+            />
+          </details>
+        )}
       {selected && org.permissions.includes("attendance") && (
         <section className="panel spacer" style={{ maxWidth: 750 }}>
           <div className="section-heading">

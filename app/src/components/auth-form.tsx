@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, LoaderCircle, Mail } from "lucide-react";
 import { perform } from "./actions";
@@ -23,10 +23,12 @@ export function AuthForm({
   token?: string;
   registered?: boolean;
 }) {
-  const [pending, setPending] = useState(false),
+  const [ready, setReady] = useState(false),
+    [pending, setPending] = useState(false),
     [error, setError] = useState(""),
     [message, setMessage] = useState(""),
     router = useRouter();
+  useEffect(() => setReady(true), []);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setPending(true);
@@ -83,7 +85,7 @@ export function AuthForm({
           configuration.
         </div>
       )}
-      <form className="form-stack" onSubmit={submit}>
+      <form className="form-stack" method="post" onSubmit={submit}>
         {mode === "signup" && (
           <label className="field">
             Full name
@@ -176,6 +178,7 @@ export function AuthForm({
         <button
           className="btn"
           disabled={
+            !ready ||
             pending ||
             (mode === "forgot" && !email) ||
             (["reset", "verify"].includes(mode) && !token)

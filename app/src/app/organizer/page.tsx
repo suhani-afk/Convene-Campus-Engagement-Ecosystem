@@ -178,9 +178,7 @@ export default async function Organizer({
               <div className="list-row" key={i}>
                 <span className="avatar">{r.display_name.slice(0, 1)}</span>
                 <div>
-                  <h3>
-                    {r.display_name}
-                  </h3>
+                  <h3>{r.display_name}</h3>
                   <p>{r.title}</p>
                   <p>{dateLabel(r.registered_at)}</p>
                 </div>

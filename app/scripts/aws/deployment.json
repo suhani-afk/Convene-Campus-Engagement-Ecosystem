@@ -1,0 +1,15 @@
+{
+  "region": "ap-south-2",
+  "deploymentTag": "convene-20261027",
+  "instanceId": "i-063305cdd994a8899",
+  "volumeId": "vol-066217573fe876f50",
+  "securityGroupId": "sg-018731cca4eef963b",
+  "networkInterfaceId": "eni-0bdbbb80c561a8168",
+  "keyPairName": "convene-20261027-key",
+  "keyPairId": "key-0e8767de99bc0872f",
+  "roleName": "convene-deploy-20261027",
+  "userName": "convene-cli-20261027",
+  "publicIpAtDeploy": "40.192.35.106",
+  "keyPath": "test-results/aws-stage-20261027/convene-ec2-ed25519",
+  "linuxRuntimeArchive": "app/test-results/aws-stage-20261027/linux-runtime-walkthrough.tar.gz"
+}

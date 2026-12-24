@@ -3,9 +3,9 @@ import { resolve } from "node:path";
 import { randomUUID, createHash } from "node:crypto";
 import { Pool, types } from "pg";
 import { postgresSql } from "./postgres-sql";
-const connectionUrl = () => process.env.NETLIFY_DB_URL || process.env.DATABASE_URL;
-export const isPostgres = () =>
-  /^postgres(?:ql)?:/.test(connectionUrl() || "");
+const connectionUrl = () =>
+  process.env.NETLIFY_DB_URL || process.env.DATABASE_URL;
+export const isPostgres = () => /^postgres(?:ql)?:/.test(connectionUrl() || "");
 export const databasePath = () =>
   resolve(
     (process.env.DATABASE_URL || "file:./data/convene.db").replace(

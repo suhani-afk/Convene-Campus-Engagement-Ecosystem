@@ -76,10 +76,7 @@ try {
   console.error(
     "PostgreSQL initialization failed:",
     error.code || "UNKNOWN",
-    error.message?.replace(
-        /postgres(?:ql)?:\/\/\S+/g,
-        "[redacted connection]",
-      ),
+    error.message?.replace(/postgres(?:ql)?:\/\/\S+/g, "[redacted connection]"),
   );
   process.exitCode = 1;
 } finally {

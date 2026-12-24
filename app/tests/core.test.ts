@@ -13,6 +13,7 @@ import { randomBytes } from "node:crypto";
 import { GET as healthCheck } from "../src/app/api/health/route";
 import { fork } from "node:child_process";
 import { migrate } from "../scripts/migrate.mjs";
+import { syncAttendance } from "../src/lib/growth";
 import { transaction, read, id, now, digest } from "../src/lib/sqlite";
 import {
   provision,
@@ -228,7 +229,7 @@ test("migrations are repeatable without changes", async () => {
           .n,
       ),
     ),
-    3,
+    4,
   );
 });
 test("integrity and foreign keys remain valid", async () => {
@@ -609,6 +610,11 @@ test("concurrent duplicate check-ins create exactly one attendance row", async (
     [1, 2].map(() => ({ actor: owner, eventId: e, credential })),
   );
   assert.equal(result.filter((r) => r.ok).length, 1);
+  await syncAttendance(student);
+  await syncAttendance(student);
+  const experiences = await read(db=>db.prepare("SELECT * FROM growth_experiences WHERE event_id=? AND user_id=?").all(e,student.profileId));
+  assert.equal(experiences.length,1);
+  assert.equal(experiences[0].verification,"attendance");
   assert.equal(
     await read(async (db) =>
       Number(

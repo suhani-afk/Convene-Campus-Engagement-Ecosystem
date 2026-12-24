@@ -7,6 +7,11 @@ import { UploadField, perform } from "./actions";
 import { dateValue } from "@/lib/time";
 import type { EventRecord } from "@/lib/queries";
 import { eventDescription } from "@/lib/event-copy";
+import {
+  categories as experienceCategories,
+  categoryId,
+} from "@/lib/categories";
+import { Field } from "./growth-fields";
 function localInput(value?: string) {
   if (!value) return "";
   const p = new Intl.DateTimeFormat("sv-SE", {
@@ -95,13 +100,15 @@ export function EventForm({
               name="category"
               aria-label="Category *"
               required
-              defaultValue={event?.category || ""}
+              defaultValue={event ? categoryId(event.category) : ""}
             >
               <option value="" disabled>
                 Select a category
               </option>
-              {categories.map((c) => (
-                <option key={c}>{c}</option>
+              {experienceCategories.map((c) => (
+                <option key={c[0]} value={c[0]}>
+                  {c[1]}
+                </option>
               ))}
             </select>
           </label>
@@ -117,6 +124,30 @@ export function EventForm({
               placeholder="What can attendees look forward to?"
             />
           </label>
+          <div className="form-grid">
+            <Field
+              name="format"
+              label="Activity format"
+              value={event?.format || "Event"}
+            />
+            <Field
+              name="skills"
+              label="Skills explored (comma separated)"
+              value={event?.skills ? (() => { try { return JSON.parse(event.skills).join(", "); } catch { return event.skills; } })() : ""}
+            />
+            <Field
+              name="cost"
+              label="Cost (INR)"
+              type="number"
+              value={event?.cost || 0}
+            />
+            <Field
+              name="minutes"
+              label="Commitment (minutes)"
+              type="number"
+              value={event?.minutes || 120}
+            />
+          </div>
           <UploadField
             name="posterUrl"
             label="Event cover image"

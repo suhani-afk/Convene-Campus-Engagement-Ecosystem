@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { categoryLabel } from "@/lib/categories";
 import { notFound } from "next/navigation";
 import {
   CalendarDays,
@@ -41,7 +42,7 @@ export default async function EventDetails({
         items={[
           { label: "Explore", href: "/events" },
           {
-            label: event.category,
+            label: categoryLabel(event.category),
             href: `/events?category=${encodeURIComponent(event.category)}`,
           },
           { label: "Event details" },
@@ -51,7 +52,7 @@ export default async function EventDetails({
         <EventImage event={event} />
         <div className="detail-hero-content">
           <div className="inline">
-            <Badge tone="wine">{event.category}</Badge>
+            <Badge tone="wine">{categoryLabel(event.category)}</Badge>
           </div>
           <h1>{event.title}</h1>
           <p>

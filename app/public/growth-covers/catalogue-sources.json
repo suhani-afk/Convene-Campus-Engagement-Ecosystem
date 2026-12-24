@@ -1,0 +1,1028 @@
+[
+  {
+    "eventId": "d83ef193-a5b0-4808-a797-c402e2a6d87a",
+    "title": "Build a Campus Companion",
+    "category": "technology",
+    "url": "/growth-covers/technology-atelier.webp",
+    "bytes": 23218,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "6493db35-8107-4b3f-a18a-4dbf948a7758",
+    "title": "Sunrise Track Meet",
+    "category": "sports",
+    "url": "/growth-covers/sports-atelier.webp",
+    "bytes": 18324,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "15498ec0-b7e0-4d31-ab34-0fc5c18896da",
+    "title": "Stories Through a Lens",
+    "category": "creative",
+    "url": "/growth-covers/creative-atelier.webp",
+    "bytes": 17790,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "9cb22bd0-756b-44a2-a73f-7e78bb5a144e",
+    "title": "Acoustic Courtyard",
+    "category": "performance",
+    "url": "/growth-covers/performance-atelier.webp",
+    "bytes": 15684,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "b77d52e7-b391-45cd-a08b-cf002122012b",
+    "title": "The Campus Debate Open",
+    "category": "leadership",
+    "url": "/growth-covers/leadership-atelier.webp",
+    "bytes": 19094,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "3da71367-cb4b-47ae-a246-7c7ca0d29008",
+    "title": "Riverbank Restoration Day",
+    "category": "service",
+    "url": "/growth-covers/service-atelier.webp",
+    "bytes": 18560,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "e3e7ed6d-6ae4-4fcf-af97-922535309327",
+    "title": "Festival Production Studio",
+    "category": "crew",
+    "url": "/growth-covers/crew-atelier.webp",
+    "bytes": 20700,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "49ee2286-e7ac-483d-a4fd-9199b999bbfc",
+    "title": "Robotics Open Lab",
+    "category": "technology",
+    "url": "/growth-covers/technology-commons.webp",
+    "bytes": 18646,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "9703dcfa-005c-4741-a240-73f6193d961f",
+    "title": "Make Your First Prototype",
+    "category": "learning",
+    "url": "/growth-covers/learning-atelier.webp",
+    "bytes": 17256,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "20d3b0a5-33e0-4e3b-aa3d-8402ae233085",
+    "title": "The Intercollege Badminton Open",
+    "category": "sports",
+    "url": "/growth-covers/sports-commons.webp",
+    "bytes": 26744,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "5b163b8e-a6fe-4169-a6c6-05083ea02c6d",
+    "title": "The Student Founders Market",
+    "category": "enterprise",
+    "url": "/growth-covers/enterprise-atelier.webp",
+    "bytes": 20368,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "7504ccea-632c-4c2c-a076-48fe6d2c42d8",
+    "title": "The Campus Zine Studio",
+    "category": "creative",
+    "url": "/growth-covers/creative-commons.webp",
+    "bytes": 20006,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "ffcce826-7a5a-42d4-a444-bb0c744b580a",
+    "title": "Student Research Exchange",
+    "category": "research",
+    "url": "/growth-covers/research-atelier.webp",
+    "bytes": 20146,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "0ada3899-8472-4216-a1c5-7f3d2e2c7124",
+    "title": "Curtain Call: Student Theatre",
+    "category": "performance",
+    "url": "/growth-covers/performance-commons.webp",
+    "bytes": 20314,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "abd19966-131a-40b3-aadc-6f74ac94e295",
+    "title": "The Interdisciplinary Mixer",
+    "category": "community",
+    "url": "/growth-covers/community-atelier.webp",
+    "bytes": 16778,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "e0e89ed5-d0cb-423d-abfc-ed54f011a173",
+    "title": "Ideas at the Round Table",
+    "category": "leadership",
+    "url": "/growth-covers/leadership-commons.webp",
+    "bytes": 18876,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "457e1a7d-f396-42cb-a7e2-be141bd87696",
+    "title": "Languages Around the Courtyard",
+    "category": "culture",
+    "url": "/growth-covers/culture-atelier.webp",
+    "bytes": 21360,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "64385f71-dbe7-413c-abe6-f314bc8d54d9",
+    "title": "Books Beyond Campus",
+    "category": "service",
+    "url": "/growth-covers/service-commons.webp",
+    "bytes": 16974,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "ec0e5285-cb45-40a1-aa20-134ec1f82906",
+    "title": "Meet the Welcome Crew",
+    "category": "crew",
+    "url": "/growth-covers/crew-commons.webp",
+    "bytes": 18650,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "8d5111a2-a49b-4fb0-af09-a1bf777c34e2",
+    "title": "Storytelling with Data",
+    "category": "learning",
+    "url": "/growth-covers/learning-commons.webp",
+    "bytes": 18290,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "39428651-f8d1-446a-a746-1965a1ec6364",
+    "title": "Pitch in the Courtyard",
+    "category": "enterprise",
+    "url": "/growth-covers/enterprise-commons.webp",
+    "bytes": 19524,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "63a62a9a-6e3e-4995-a38b-2da76ee74f97",
+    "title": "Citizen Science Field Lab",
+    "category": "research",
+    "url": "/growth-covers/research-commons.webp",
+    "bytes": 18564,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "00a04d12-e462-4f00-a670-bceeefcb12a2",
+    "title": "Find Your Project People",
+    "category": "community",
+    "url": "/growth-covers/community-commons.webp",
+    "bytes": 18018,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "3265a716-0f58-4a50-b42c-de68e556757a",
+    "title": "Creative Engineering Courtyard",
+    "category": "technology",
+    "url": "/growth-covers/creative-engineering-courtyard-3265a716.webp",
+    "bytes": 25410,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "ed5155b3-b23e-4dfe-a307-f38bcf85bda8",
+    "title": "Heritage on a Plate",
+    "category": "culture",
+    "url": "/growth-covers/culture-commons.webp",
+    "bytes": 18778,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "ffa8fa6d-fb83-45dc-8925-787f71505ef9",
+    "title": "Practical Learning Practice",
+    "category": "learning",
+    "url": "/growth-covers/practical-learning-practice-ffa8fa6d.webp",
+    "bytes": 19596,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "eb7384d5-801a-4d9b-b28e-ed561e793a0a",
+    "title": "Campus Connections Weekender",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-weekender-eb7384d5.webp",
+    "bytes": 18906,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "769ab251-2e6b-4840-a5b2-1af6d511c231",
+    "title": "Campus Connections Forum",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-forum-769ab251.webp",
+    "bytes": 18462,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "2073e4c1-e5f0-4f82-923c-2d03c7dfd0bc",
+    "title": "Cultural Heritage Discovery",
+    "category": "culture",
+    "url": "/growth-covers/cultural-heritage-discovery-2073e4c1.webp",
+    "bytes": 21110,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "f177d53d-dfb0-487a-ac4d-e03e83c879ad",
+    "title": "Campus Athletics Open House",
+    "category": "sports",
+    "url": "/growth-covers/campus-athletics-open-house-f177d53d.webp",
+    "bytes": 21284,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "5aefd0ef-a9ab-422b-bffd-67bbc513102f",
+    "title": "Campus Connections Perspectives",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-perspectives-5aefd0ef.webp",
+    "bytes": 20602,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "bc94447e-f868-4057-846e-e28d19da1849",
+    "title": "Creative Engineering Open House",
+    "category": "technology",
+    "url": "/growth-covers/creative-engineering-open-house-bc94447e.webp",
+    "bytes": 23362,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "5b59033c-ff56-4260-b865-9ad5b1ea70dd",
+    "title": "Practical Learning Courtyard",
+    "category": "learning",
+    "url": "/growth-covers/practical-learning-courtyard-5b59033c.webp",
+    "bytes": 18904,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "44c4eed7-093a-4d09-91f4-bf9d28527f4f",
+    "title": "Campus Connections Practice",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-practice-44c4eed7.webp",
+    "bytes": 18248,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "10a1647e-5124-4240-86cb-bf319adef9f5",
+    "title": "Campus Connections Courtyard",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-courtyard-10a1647e.webp",
+    "bytes": 18462,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "25a00ec0-3ba2-4e7a-a7f1-d13ddcb597c0",
+    "title": "Cultural Heritage Exchange",
+    "category": "culture",
+    "url": "/growth-covers/cultural-heritage-exchange-25a00ec0.webp",
+    "bytes": 21032,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "51f05a36-04b9-4eb0-875d-d993724838a6",
+    "title": "Campus Athletics Exchange",
+    "category": "sports",
+    "url": "/growth-covers/campus-athletics-exchange-51f05a36.webp",
+    "bytes": 20634,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "bdc6f6ea-bdab-4c40-8202-266f99cd41f1",
+    "title": "Campus Connections Meetup",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-meetup-bdc6f6ea.webp",
+    "bytes": 18772,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "7cd66dd7-0420-4c0b-bc1a-08fdd6c099f9",
+    "title": "Creative Engineering Exchange",
+    "category": "technology",
+    "url": "/growth-covers/creative-engineering-exchange-7cd66dd7.webp",
+    "bytes": 25162,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "8a23b065-140f-41a9-88b4-2aae1da612ac",
+    "title": "Practical Learning Exchange",
+    "category": "learning",
+    "url": "/growth-covers/practical-learning-exchange-8a23b065.webp",
+    "bytes": 17606,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "42b0dd89-5008-4486-bf1d-764a46b2c099",
+    "title": "Campus Connections Open House",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-open-house-42b0dd89.webp",
+    "bytes": 20510,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "6da023d1-9f2d-44dc-a283-3d23efd755f0",
+    "title": "Campus Connections Lab",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-lab-6da023d1.webp",
+    "bytes": 17140,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "1d02a027-785d-472c-a323-df8b314c9e64",
+    "title": "Cultural Heritage Courtyard",
+    "category": "culture",
+    "url": "/growth-covers/cultural-heritage-courtyard-1d02a027.webp",
+    "bytes": 20924,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "b60a0458-f84b-45b3-929a-975acfb8505d",
+    "title": "Campus Athletics Fieldnotes",
+    "category": "sports",
+    "url": "/growth-covers/campus-athletics-fieldnotes-b60a0458.webp",
+    "bytes": 21566,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "36ff6325-c863-4909-ba21-ace83e461882",
+    "title": "Campus Connections Fieldnotes",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-fieldnotes-36ff6325.webp",
+    "bytes": 18666,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "b191fd68-27b0-458f-b509-47d1b41cd7a2",
+    "title": "Creative Engineering Fieldnotes",
+    "category": "technology",
+    "url": "/growth-covers/creative-engineering-fieldnotes-b191fd68.webp",
+    "bytes": 24176,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "f5d836b0-0111-4f9b-9edb-63585ce4a7d0",
+    "title": "Practical Learning Fieldnotes",
+    "category": "learning",
+    "url": "/growth-covers/practical-learning-fieldnotes-f5d836b0.webp",
+    "bytes": 17516,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "cc58ac5b-49f9-4280-a2f6-bda0eebb64d0",
+    "title": "Campus Connections Symposium",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-symposium-cc58ac5b.webp",
+    "bytes": 20138,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "a2c03602-289a-4222-81f7-1e375338b013",
+    "title": "Campus Connections Field Day",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-field-day-a2c03602.webp",
+    "bytes": 20258,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "01dca0c5-1ce6-41c8-90df-26de3dbf0a5c",
+    "title": "Cultural Heritage Commons",
+    "category": "culture",
+    "url": "/growth-covers/cultural-heritage-commons-01dca0c5.webp",
+    "bytes": 21144,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "2d61d9fb-c527-48e6-a0cc-3d17bea088c0",
+    "title": "Campus Athletics Discovery",
+    "category": "sports",
+    "url": "/growth-covers/campus-athletics-discovery-2d61d9fb.webp",
+    "bytes": 21228,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "94eca5e7-e6c4-4574-a0b2-e41878b70c66",
+    "title": "Campus Connections Workshop",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-workshop-94eca5e7.webp",
+    "bytes": 18682,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "73916e64-a1a7-484a-8224-0a428796ba53",
+    "title": "Creative Engineering Discovery",
+    "category": "technology",
+    "url": "/growth-covers/creative-engineering-discovery-73916e64.webp",
+    "bytes": 26802,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "f5d02297-4a5e-49ac-a1e7-12a5165fd6fa",
+    "title": "Practical Learning Studio",
+    "category": "learning",
+    "url": "/growth-covers/practical-learning-studio-f5d02297.webp",
+    "bytes": 17656,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "1fd79391-f564-4bb0-ab94-d26d07d42ed9",
+    "title": "Campus Connections Exchange",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-exchange-1fd79391.webp",
+    "bytes": 20216,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "2c4ce4d8-0c97-41f1-a672-e48185eb1916",
+    "title": "Campus Connections Studio",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-studio-2c4ce4d8.webp",
+    "bytes": 18908,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "c966930d-aaac-4ada-b364-310760714819",
+    "title": "Design for Everyone Studio",
+    "category": "technology",
+    "url": "/growth-covers/design-for-everyone-studio-c966930d.webp",
+    "bytes": 23004,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "9894bf52-93f6-47d6-9df3-af1b129bf44d",
+    "title": "Cultural Heritage Open House",
+    "category": "culture",
+    "url": "/growth-covers/cultural-heritage-open-house-9894bf52.webp",
+    "bytes": 21356,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "4807dc5f-92ff-4dc2-83f5-93fba68418a9",
+    "title": "Robotics After Hours",
+    "category": "technology",
+    "url": "/growth-covers/robotics-after-hours-4807dc5f.webp",
+    "bytes": 20070,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "5bd0275f-ffc2-4a60-81d6-fbda3ebecc9f",
+    "title": "Campus Athletics Collective",
+    "category": "sports",
+    "url": "/growth-covers/campus-athletics-collective-5bd0275f.webp",
+    "bytes": 20642,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "a5d4c804-cf95-4596-88aa-efcb4ab6011b",
+    "title": "Lens and Light Walk",
+    "category": "creative",
+    "url": "/growth-covers/lens-and-light-walk-a5d4c804.webp",
+    "bytes": 17634,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "3e5cb6b9-b1e4-42db-a745-4d26597e2ba2",
+    "title": "Neighbourhood Makers Festival",
+    "category": "technology",
+    "url": "/growth-covers/neighbourhood-makers-festival-3e5cb6b9.webp",
+    "bytes": 24150,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "05798903-6b0d-49b4-8699-d6fdd330d031",
+    "title": "Student Ideas Assembly",
+    "category": "technology",
+    "url": "/growth-covers/student-ideas-assembly-05798903.webp",
+    "bytes": 22384,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "bbad0929-850f-4450-8e47-abb1ec52d93b",
+    "title": "The Community Repair Café",
+    "category": "technology",
+    "url": "/growth-covers/the-community-repair-cafe-bbad0929.webp",
+    "bytes": 23382,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "694544d2-56c7-46d9-880b-50e7e7aad66a",
+    "title": "Campus Connections Gathering",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-gathering-694544d2.webp",
+    "bytes": 19746,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "23681e4a-ad8d-440e-a7fb-c19a624c28d4",
+    "title": "Creative Engineering Commons",
+    "category": "technology",
+    "url": "/growth-covers/creative-engineering-commons-23681e4a.webp",
+    "bytes": 24268,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "1ca57a3b-ecb2-4fdb-a4be-32fdd33d93e2",
+    "title": "Code for Cleaner Cities",
+    "category": "technology",
+    "url": "/growth-covers/technology-gathering.webp",
+    "bytes": 19114,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "94aa2f0e-6bf0-45a0-888c-1ff62c93dab6",
+    "title": "Practical Learning Collective",
+    "category": "learning",
+    "url": "/growth-covers/practical-learning-collective-94aa2f0e.webp",
+    "bytes": 20610,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "08680add-8f5e-41b9-a77a-caea7833f5a1",
+    "title": "Five-a-Side Under Lights",
+    "category": "sports",
+    "url": "/growth-covers/sports-gathering.webp",
+    "bytes": 20740,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "0dac5c4e-2451-47d6-a8ce-8f04a16a232d",
+    "title": "Design for Everyday Access",
+    "category": "creative",
+    "url": "/growth-covers/creative-gathering.webp",
+    "bytes": 19762,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "b45e9b76-ba61-44c1-8fee-623f029ad2ba",
+    "title": "Campus Connections Retreat",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-retreat-b45e9b76.webp",
+    "bytes": 18746,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "0735e05c-496b-4044-a6a4-d97cea90f048",
+    "title": "The Accessible Web Sprint",
+    "category": "technology",
+    "url": "/growth-covers/technology-discovery.webp",
+    "bytes": 20150,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "012fd7a1-50a9-44c4-ad11-0578c9d514d4",
+    "title": "Rhythm Exchange",
+    "category": "performance",
+    "url": "/growth-covers/performance-gathering.webp",
+    "bytes": 15110,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "211f7fce-6b2c-4249-af1f-959d27b2c942",
+    "title": "Climb Together: Beginner Bouldering",
+    "category": "sports",
+    "url": "/growth-covers/sports-discovery.webp",
+    "bytes": 24784,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "c89f5fbb-7d6a-47fe-a0e1-6ad639b87078",
+    "title": "Speak with Confidence",
+    "category": "leadership",
+    "url": "/growth-covers/leadership-gathering.webp",
+    "bytes": 18926,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "71a48b4e-1b3c-45a7-9326-a063ea313db2",
+    "title": "Campus Connections Circle",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-circle-71a48b4e.webp",
+    "bytes": 17568,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "fa645b97-69ff-413d-a5c7-339527a9d196",
+    "title": "Sketch the City Walk",
+    "category": "creative",
+    "url": "/growth-covers/creative-discovery.webp",
+    "bytes": 19284,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "8d027ff2-3d64-467f-aa5c-79f4673efb12",
+    "title": "Community Digital Helpdesk",
+    "category": "service",
+    "url": "/growth-covers/service-gathering.webp",
+    "bytes": 19458,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "844f90d4-7275-4361-ad47-dac6e860b0dc",
+    "title": "The Spoken Word Evening",
+    "category": "performance",
+    "url": "/growth-covers/performance-discovery.webp",
+    "bytes": 19636,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "f64d3e70-8076-495c-a08a-20a5a551b674",
+    "title": "Behind the Main Stage",
+    "category": "crew",
+    "url": "/growth-covers/crew-gathering.webp",
+    "bytes": 20504,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "4ee39913-5cd0-4c74-9dbd-fb6dd256b81e",
+    "title": "Cultural Heritage Collective",
+    "category": "culture",
+    "url": "/growth-covers/cultural-heritage-collective-4ee39913.webp",
+    "bytes": 20578,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "5fbcf484-972b-45d0-a2ee-00b1620b5b6e",
+    "title": "Student Leadership Forum",
+    "category": "leadership",
+    "url": "/growth-covers/leadership-discovery.webp",
+    "bytes": 18170,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "28f08d53-c74a-4c5e-a1de-a68f10fc5970",
+    "title": "Facilitation in Practice",
+    "category": "learning",
+    "url": "/growth-covers/learning-gathering.webp",
+    "bytes": 16434,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "6c1f447d-8f5a-448b-a989-831f83ccd2b5",
+    "title": "Neighbourhood Learning Circle",
+    "category": "service",
+    "url": "/growth-covers/service-discovery.webp",
+    "bytes": 19926,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "bc0dd771-ce14-4bec-a872-215ceb078abd",
+    "title": "From Problem to Prototype",
+    "category": "enterprise",
+    "url": "/growth-covers/enterprise-gathering.webp",
+    "bytes": 18702,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "20e63a81-bf6a-4d55-970e-f581f7c7900c",
+    "title": "Campus Athletics Courtyard",
+    "category": "sports",
+    "url": "/growth-covers/campus-athletics-courtyard-20e63a81.webp",
+    "bytes": 21056,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "3c917ccc-c584-430c-ac2e-4701ce807106",
+    "title": "Run the Campus Games",
+    "category": "crew",
+    "url": "/growth-covers/crew-discovery.webp",
+    "bytes": 20226,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "afd419ff-5187-4143-aa76-4dad444c0c01",
+    "title": "Open Science Poster Walk",
+    "category": "research",
+    "url": "/growth-covers/research-gathering.webp",
+    "bytes": 19864,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "b4cc5c20-b2b4-45c9-a803-2b38a2a7a444",
+    "title": "A Practical Guide to Presenting",
+    "category": "learning",
+    "url": "/growth-covers/learning-discovery.webp",
+    "bytes": 20226,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "956f2489-584b-4e5f-a304-d3de7811fcdb",
+    "title": "Peer Learning Picnic",
+    "category": "community",
+    "url": "/growth-covers/community-gathering.webp",
+    "bytes": 16366,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "af001bc9-92f5-4fd1-82f6-8500b42c870c",
+    "title": "Campus Connections Showcase",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-showcase-af001bc9.webp",
+    "bytes": 18856,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "098b66e4-c193-4dbf-ab93-56cf65107704",
+    "title": "The Social Enterprise Studio",
+    "category": "enterprise",
+    "url": "/growth-covers/enterprise-discovery.webp",
+    "bytes": 21950,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "7d190915-2bd0-4c57-a5f8-b4084ac3e9fa",
+    "title": "The Campus Culture Trail",
+    "category": "culture",
+    "url": "/growth-covers/culture-gathering.webp",
+    "bytes": 19100,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "6d02fa23-3adc-4aff-ae2c-500e1d0b0c28",
+    "title": "Questions Worth Testing",
+    "category": "research",
+    "url": "/growth-covers/research-discovery.webp",
+    "bytes": 19142,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "af533979-1483-4c78-a160-aec150df0338",
+    "title": "Creative Engineering Studio",
+    "category": "technology",
+    "url": "/growth-covers/creative-engineering-studio-af533979.webp",
+    "bytes": 24616,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "baf31989-19fa-493d-ae2d-c71213ab3235",
+    "title": "Newcomers at the Commons",
+    "category": "community",
+    "url": "/growth-covers/community-discovery.webp",
+    "bytes": 17548,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "144ebfa8-9fd1-4ed8-a853-8efd11bb09b2",
+    "title": "Stories of Home Festival",
+    "category": "culture",
+    "url": "/growth-covers/culture-discovery.webp",
+    "bytes": 18406,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "fb8a4a9b-1ccf-4342-8615-3c504134c24d",
+    "title": "Practical Learning Open House",
+    "category": "learning",
+    "url": "/growth-covers/practical-learning-open-house-fb8a4a9b.webp",
+    "bytes": 20010,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "d2e1e7a4-a854-4b4c-b056-8114dfa65950",
+    "title": "Campus Connections Explorations",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-explorations-d2e1e7a4.webp",
+    "bytes": 20700,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "b364735f-5517-4fb0-83f4-d4706a2cf9ee",
+    "title": "Campus Connections Assembly",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-assembly-b364735f.webp",
+    "bytes": 19874,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "559621bc-8cab-48fe-8b59-75a9870bd96b",
+    "title": "Cultural Heritage Studio",
+    "category": "culture",
+    "url": "/growth-covers/cultural-heritage-studio-559621bc.webp",
+    "bytes": 19758,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "98e9a6c4-be3d-4f33-b1e5-b18043164a6e",
+    "title": "Campus Athletics Studio",
+    "category": "sports",
+    "url": "/growth-covers/campus-athletics-studio-98e9a6c4.webp",
+    "bytes": 19488,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "0b445e73-9c86-4c8b-a366-2c21fbaf94d2",
+    "title": "Campus Connections Commons",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-commons-0b445e73.webp",
+    "bytes": 18564,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "bcb63885-fbd6-40bf-9dfb-5128c7318d22",
+    "title": "Creative Engineering Practice",
+    "category": "technology",
+    "url": "/growth-covers/creative-engineering-practice-bcb63885.webp",
+    "bytes": 25004,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "8065d6d0-0ac2-4910-9a56-8b2c6dd3ee93",
+    "title": "Practical Learning Discovery",
+    "category": "learning",
+    "url": "/growth-covers/practical-learning-discovery-8065d6d0.webp",
+    "bytes": 20324,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "2aa3ff90-3533-4987-99e8-16a24246de92",
+    "title": "Campus Connections Collective",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-collective-2aa3ff90.webp",
+    "bytes": 18464,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "c7b8bad9-a040-4413-93fe-77010d30f2f5",
+    "title": "Campus Connections Sessions",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-sessions-c7b8bad9.webp",
+    "bytes": 19774,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "921d1446-5651-4042-889c-b6327df0878c",
+    "title": "Cultural Heritage Fieldnotes",
+    "category": "culture",
+    "url": "/growth-covers/cultural-heritage-fieldnotes-921d1446.webp",
+    "bytes": 21022,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "184dda4f-60e1-4482-b0f6-1464d6510291",
+    "title": "Campus Athletics Commons",
+    "category": "sports",
+    "url": "/growth-covers/campus-athletics-commons-184dda4f.webp",
+    "bytes": 21558,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "9bc09202-ba23-45a5-bc11-bd8698c95488",
+    "title": "Campus Connections Festival",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-festival-9bc09202.webp",
+    "bytes": 19302,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "8e57d40c-babc-4bd1-b7cd-7de9b7f0fbde",
+    "title": "Creative Engineering Collective",
+    "category": "technology",
+    "url": "/growth-covers/creative-engineering-collective-8e57d40c.webp",
+    "bytes": 26568,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "46c57b79-70bf-4679-ba3e-4debf08be5eb",
+    "title": "Practical Learning Commons",
+    "category": "learning",
+    "url": "/growth-covers/practical-learning-commons-46c57b79.webp",
+    "bytes": 19644,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "1ab98f81-463c-4d85-9f7b-ccfe6475be6f",
+    "title": "Campus Connections Discovery",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-discovery-1ab98f81.webp",
+    "bytes": 18810,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  },
+  {
+    "eventId": "c67434fd-86d8-421f-9645-32acfcc1b4e6",
+    "title": "Campus Connections Challenge",
+    "category": "community",
+    "url": "/growth-covers/campus-connections-challenge-c67434fd.webp",
+    "bytes": 19738,
+    "source": "Original event-specific vector design in scripts/catalogue-art.ts",
+    "license": "Original project artwork; no third-party image assets."
+  }
+]

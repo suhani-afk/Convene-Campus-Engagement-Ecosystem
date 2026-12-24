@@ -69,9 +69,7 @@ export function TeamEditor({
             {self ? " (you)" : ""}
           </h3>
           <p>{member.email}</p>
-          {member.is_demo === 1 && (
-            <p>No login account</p>
-          )}
+          {member.is_demo === 1 && <p>No login account</p>}
         </div>
       </div>
       {locked ? (

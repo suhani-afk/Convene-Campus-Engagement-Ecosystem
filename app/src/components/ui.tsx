@@ -11,6 +11,7 @@ import {
 import { dateLabel, timeLabel, registrationState } from "@/lib/time";
 import type { EventRecord } from "@/lib/queries";
 import { eventDescription } from "@/lib/event-copy";
+import { categoryLabel } from "@/lib/categories";
 export function Logo() {
   return (
     <Link href="/events" className="logo" aria-label="Convene home">
@@ -128,12 +129,14 @@ export function EventImage({
               event.category.toLowerCase().includes("tech")
             ? "/design/discover_events-2.webp"
             : "/design/discover_events-0.webp";
-  const source = event.poster_url?.startsWith("/api/uploads/")
-    ? event.poster_url
-    : fallback;
+  const source =
+    event.poster_url?.startsWith("/api/uploads/") ||
+    /^\/growth-covers\/[a-z0-9-]+\.webp$/.test(event.poster_url || "")
+      ? event.poster_url
+      : fallback;
   return (
     <img
-      src={source}
+      src={source || fallback}
       alt={
         event.poster_url
           ? `${event.title} poster`
@@ -159,7 +162,7 @@ export function EventCard({ event }: { event: EventRecord }) {
       </Link>
       <div className="event-card-body">
         <div className="inline wrap">
-          <Badge>{event.category}</Badge>
+          <Badge>{categoryLabel(event.category)}</Badge>
           <span className="meta">
             <Clock size={14} />
             {timeLabel(event.starts_at)}
