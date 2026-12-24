@@ -139,7 +139,7 @@ Administrators can manage campuses, users, moderation, categories, permissions, 
 ### Setup
 
 ```bash
-git clone https://github.com/suhani-afk/convene.git
+git clone https://github.com/suhani-afk/Convene-Campus-Engagement-Ecosystem.git
 cd convene
 npm run setup
 npm run dev
@@ -182,3 +182,4 @@ The application includes Student, Organizer, and Administrator workspaces. Evalu
 ## License
 
 See the [LICENSE](LICENSE) file for licensing information.
+
