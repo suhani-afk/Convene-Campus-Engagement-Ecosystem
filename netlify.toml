@@ -1,4 +1,4 @@
-﻿[build]
+[build]
   base = "app"
   command = "npm run build"
   publish = "app/.next"
