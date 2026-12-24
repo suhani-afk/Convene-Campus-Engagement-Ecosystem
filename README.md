@@ -16,7 +16,7 @@ Convene addresses this through:
 - Personalized and explainable recommendations
 - Tools for students, organizers, and administrators
 
-The name **Convene** means *to bring people together*—reflecting the platform’s purpose of connecting students, communities, opportunities, and experiences.
+The name **Convene** means *to bring people together*, reflecting the platform’s purpose of connecting students, communities, opportunities, and experiences.
 
 ## Core Features
 
