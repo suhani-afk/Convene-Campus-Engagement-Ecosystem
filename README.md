@@ -4,6 +4,10 @@ Convene is a unified campus engagement platform that helps students discover opp
 
 It brings events, volunteering, workshops, projects, skills, feedback, and student journeys into one connected ecosystem.
 
+## Live Application
+
+Explore Convene at **[convene-make-campus-happen.netlify.app](https://convene-make-campus-happen.netlify.app)**.
+
 ## Why Convene?
 
 Campus opportunities are often scattered across clubs, departments, social media, and informal groups. Students may miss relevant experiences, while their participation and contributions remain difficult to track.
@@ -182,4 +186,5 @@ The application includes Student, Organizer, and Administrator workspaces. Evalu
 ## License
 
 See the [LICENSE](LICENSE) file for licensing information.
+
 
