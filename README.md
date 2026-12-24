@@ -1,143 +1,184 @@
 ﻿# Convene: Campus Engagement Ecosystem
 
-Next.js 16 App Router, React, TypeScript, Tailwind, Prisma 7, SQLite and Auth.js. The interface follows the supplied Stitch designs, including wine `#6F2B46`, Playfair Display/Inter, warm paper surfaces and editorial layouts.
+Convene is a unified campus engagement platform that helps students discover opportunities, participate in activities, document achievements, and build a meaningful record of life beyond academics.
 
-The current AWS demonstration at **https://40.192.35.106/** serves the isolated walkthrough data on the original HTTPS site and port. The earlier live database remains preserved; see the [AWS deployment and rollback guide](docs/AWS_DEPLOYMENT.md).
+It brings events, volunteering, workshops, projects, skills, feedback, and student journeys into one connected ecosystem.
 
-## Local setup
+## Why Convene?
 
-For the isolated student/organizer/administrator presentation environment, follow the [local demo walkthrough](docs/LOCAL_DEMO_WALKTHROUGH.md). It runs on port 3001 with its own database, uploads, random credentials and session cookies; normal account data stays separate.
+Campus opportunities are often scattered across clubs, departments, social media, and informal groups. Students may miss relevant experiences, while their participation and contributions remain difficult to track.
 
-Requires **Node.js 24 LTS** and npm. From the workspace:
+Convene addresses this through:
 
-```powershell
-cd EventSphere
+- One place to discover campus opportunities
+- Verified records of participation and contribution
+- A visual journey of student growth
+- Personalized and explainable recommendations
+- Tools for students, organizers, and administrators
+
+The name **Convene** means *to bring people together*—reflecting the platform’s purpose of connecting students, communities, opportunities, and experiences.
+
+## Core Features
+
+### Event Discovery
+
+Browse and filter campus events across technology, sports, creativity, culture, research, volunteering, entrepreneurship, and other areas.
+
+### Registration and Tickets
+
+Register for events, manage participation, receive digital tickets, and support attendance verification through QR-based workflows.
+
+### Experience Passport
+
+A digital record of a student’s campus journey, including:
+
+- Events and workshops attended
+- Volunteer contributions
+- Projects and responsibilities
+- Skills practised
+- Achievements and milestones
+- Verified and self-reported experiences
+
+The passport uses category stamps and detailed entries to create a portfolio-style experience record.
+
+### Your Grove
+
+A visual representation of student growth:
+
+- **Roots** represent interests and goals
+- **Branches** represent experience categories
+- **Leaves** represent participation
+- **Flowers** represent learning milestones
+- **Fruits** represent achievements and contributions
+
+Every visual element connects to the experience that produced it.
+
+### Journey Roadmap
+
+A flexible, progression-based roadmap that suggests possible next steps, such as:
+
+> Workshop → Practice → Project → Showcase
+
+Students can explore pathways, complete milestones, change direction, or pursue multiple interests.
+
+### Personalized Recommendations
+
+Convene recommends suitable events, workshops, projects, and volunteering opportunities using selected interests, skills, previous participation, preferred roles, availability, goals, and feedback.
+
+Each recommendation includes a clear reason instead of functioning as a black box.
+
+### Opportunity Board
+
+Discover and apply for community volunteering, event volunteering, technical and creative roles, project contributions, competition teams, and short-term campus responsibilities.
+
+### Projects and Showcase
+
+Students can continue working together after an event, document individual contributions, manage milestones, and publish selected work to a campus-wide project showcase.
+
+### Calendar
+
+A private calendar combines registered events, saved opportunities, application deadlines, volunteer commitments, and project milestones. Month and list views help students plan their participation and identify scheduling conflicts.
+
+### Leaderboards
+
+Campus and overall leaderboards recognize verified participation, meaningful contributions, and achievements through transparent scoring.
+
+### Structured Feedback
+
+Eligible peers and organizers can provide feedback connected to a shared event, opportunity, or project. Students control which endorsements appear in their public portfolio.
+
+## Experience Categories
+
+| Category | Focus |
+|---|---|
+| Tech Playground | Technology and engineering |
+| Sports Arena | Sports and fitness |
+| Creative Corner | Art, design, writing and photography |
+| Centre Stage | Performing arts |
+| Debate & Dialogue | Debate, communication and leadership |
+| Volunteer Circle | Community and social volunteering |
+| Behind the Scenes | Event volunteering and production |
+| Workshop Junction | Workshops and learning |
+| Startup Street | Entrepreneurship and business |
+| Research Radar | Research and science |
+| Campus Connect | Networking and peer activities |
+| Culture Carnival | Cultural and campus celebrations |
+
+## User Workspaces
+
+### Student Workspace
+
+Students can discover opportunities, register for events, manage tickets, build their Passport, view their Grove, follow journey pathways, and create a shareable portfolio.
+
+### Organizer Workspace
+
+Organizers can create events, manage registrations, verify attendance, coordinate teams, publish opportunities, and review participation.
+
+### Administrator Workspace
+
+Administrators can manage campuses, users, moderation, categories, permissions, platform activity, and verified records.
+
+## Technology Stack
+
+- **Frontend:** Next.js, React, TypeScript, and Tailwind CSS
+- **Backend:** Next.js server routes and server actions
+- **Authentication:** Auth.js
+- **Database:** Prisma with SQLite and PostgreSQL support
+- **Validation:** Zod
+- **Testing:** Vitest and Playwright
+- **Media processing:** Sharp
+- **Password hashing:** Argon2
+
+## Local Development
+
+### Requirements
+
+- Node.js 24 LTS
+- npm
+
+### Setup
+
+```bash
+git clone https://github.com/suhani-afk/convene.git
+cd convene
 npm run setup
 npm run dev
 ```
 
-Open **http://localhost:3000/events**. If already in `EventSphere`, omit the first command. From `app/`, run `npm ci`, `npm run setup`, then `npm run dev`.
+Open [http://localhost:3000](http://localhost:3000).
 
-Setup copies the source database **only when the active database is missing**, creates `app/.env` with a random authentication secret, backs up before pending migrations, applies additive migrations and generates Prisma Client. Re-running setup preserves existing records. Secrets, active databases, uploads and test artifacts are ignored by Git.
+Copy the example environment configuration before starting:
 
-Create your own account at `/signup`. **There are no default passwords or administrator credentials.** Fictional seeded profiles cannot sign in or be claimed by matching names/emails. New accounts start with their own private history.
-
-## Implemented workflows
-
-The local experience extension adds My Journey, Experience Passport, Your Grove, explainable recommendations, opportunities, continuing projects/showcase, feedback, leaderboards and a calendar. Read [feature and verification instructions](docs/EXPERIENCE_PLATFORM.md) and the [measured runtime report](docs/RUNTIME_FOOTPRINT.md). From `app`, optional fictional samples are seeded with `npm run demo:growth`; no demo login accounts are created. This extension has not been deployed.
-
-- Student signup, Argon2id password login, Auth.js session cookies and logout, with current account status/session-version checks on protected requests.
-- Database-backed event discovery, search, college/organization/category/date filters, sorting and pagination; publication, approval, visibility and moderation checks.
-- Personal dashboard, recently discovered events, event history, profile/avatar editing, in-app notifications and preferences.
-- Eligibility/deadline/capacity checks, atomic registration, duplicate prevention, cancellation, private tickets, QR downloads, printing and calendar downloads.
-- Approved organization workspaces: creation, drafts, editing, publication, unpublication, cancellation/completion, participant search, permitted CSV exports and QR attendance.
-- Database-driven trends, category charts, capacity and attendance metrics; empty states for new organizations.
-- Owner-managed teams, scoped roles and permission overrides; in-app notification when an existing real account is added.
-- Account administration, suspension/restoration, platform role assignment/revocation, organization approval, event moderation, campus totals and audited privileged changes.
-- Image uploads with size, type and pixel limits, decoding/re-encoding, safe names and access-controlled retrieval.
-
-[The technical assessment](docs/IMPLEMENTATION.md) maps every Stitch screen to its route and documents the schema, relationships and implementation decisions. Six source PNGs were invalid; their HTML and repository screenshots supplied the visual references. There is no separate profile-illustration directory in the ZIP.
-
-## Trusted administrator provisioning
-
-Create a real account through `/signup`, then use a trusted terminal on the database host:
-
-```powershell
-cd app
-npm run admin -- --email your-real-account@college.edu --grant-admin
+```bash
+cp app/.env.example app/.env
 ```
 
-Only an existing active **non-demo authenticated account** is eligible. The command records an audit entry. Do not expose this operator command through HTTP. Sign in normally and open `/admin`. Administrators cannot edit their own platform privileges in the application.
+Update the local environment values as required.
 
-Students request an organization at `/organizer`. An administrator must approve it before publication. Owners add existing accounts as managers, editors or viewers and control event, participant, attendance and analytics permissions. Self and owner permission changes are blocked. Organization membership is checked per request; a platform role by itself never grants access to another organization.
+## Testing
 
-To explicitly give a real account ownership of an existing seeded organization for local demonstration:
+Run the automated test suite:
 
-```powershell
-npm run admin -- --email your-real-account@college.edu --grant-owner ORGANIZATION_UUID
-```
-
-Select an organization ID from the database inspection. This creates an explicit audited membership; it never links or converts a demo profile. Nothing is provisioned automatically.
-
-## Configuration and external providers
-
-See `app/.env.example`:
-
-| Variable | Purpose |
-| --- | --- |
-| `DATABASE_URL` | Defaults to `file:./data/convene.db`, relative to `app/`; use an absolute persistent path in production |
-| `AUTH_SECRET` | Random local secret generated by setup; persist a strong secret in production |
-| `AUTH_URL` | Exact application origin; HTTPS in production |
-| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | Optional Google OAuth; callback is `AUTH_URL/api/auth/callback/google` |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Optional reset and verification email delivery |
-| `REQUIRE_EMAIL_VERIFICATION` | Enable only after testing SMTP delivery |
-
-**No SMTP or Google credentials were supplied.** Single-use reset/verification token handling is implemented; real email delivery and Google sign-in require configuration and provider testing. Recovery is disabled in the UI when SMTP is absent. Event updates are delivered in-app; general event email delivery is not implemented. Google requires a verified provider email and does not silently link existing accounts. Google-created profiles initially have no college and need operator assistance for college-specific access.
-
-For trusted operator recovery without SMTP, `npm run admin -- --email ACCOUNT --reset-password-stdin` reads a new password from **stdin**, hashes it and invalidates old sessions. Use a secure prompt or secret manager; never place passwords in command arguments or source files.
-
-Auth.js is pinned at `5.0.0-beta.32`, its current v5 distribution, to use the supported async App Router APIs. Targeted overrides patch Nodemailer, deepmerge-ts and mysql2 advisories; SMTP itself remains untested without a provider. Dependency versions are locked.
-
-## Database and source preservation
-
-| Resource | Location |
-| --- | --- |
-| Unchanged extracted source DB | `references/convene_sqlite_kit/convene.db` |
-| Active working copy | `app/data/convene.db` |
-| Timestamped backups | `app/data/backups/` |
-| Local uploads | `app/data/uploads/` |
-| Original Stitch HTML/designs | `references/stitch_convene_campus_engagement_platform/` |
-| Cached original imagery/fonts | `app/public/design/`, `app/public/fonts/` |
-| Schema/design inventories | `references/database-inspection.json`, `design-inventory.json`, `asset-download-report.json` |
-
-The original 14 tables and all supplied records are retained. Additions cover real auth/OAuth identities, reset/verification tokens, durable rate limits, event settings, member permissions, free ticket types/credentials, uploads and personal view history. Auth.js manages encrypted JWT session cookies, with a persistent account/session-version check. Existing sample roles never grant authentication.
-
-```powershell
-cd app
-npm run db:migrate
-npm run db:inspect
-```
-
-The runner uses `prisma/migrations/` SQL and `_prisma_migrations` checksums, backs up before pending migrations, and never resets or blindly pushes a schema. `db:inspect` checks ID values before repairing Prismaâ€™s nullable interpretation of the source `TEXT PRIMARY KEY` columns. Review introspection changes. Never run `prisma migrate reset` against these databases.
-
-Connections enforce foreign keys and busy timeouts; the working DB uses WAL. Multi-step writes use `BEGIN IMMEDIATE` and bounded retries. Database capacity/attendance triggers and existing unique constraints provide additional guards. New QR credentials use 256 random bits; a hash is used for lookup, while the owned credential remains available for QR retrieval. Treat the database, backups and tickets as sensitive. Source timestamps without offsets are interpreted as IST; new event times are normalized to UTC.
-
-## Verification commands
-
-```powershell
-npm run typecheck
+```bash
 npm test
-npm run test:browser
+```
+
+Create a production build:
+
+```bash
 npm run build
-npm start
 ```
 
-The integration suite uses temporary database copies, including independent-process capacity and check-in races. Browser tests use **their own** `app/test-results/browser-qa.db` and port **3100**, with installed Google Chrome. Change `channel` in `app/playwright.config.ts` for another supported browser. These tests never add accounts to the active development database.
+Run browser-based tests:
 
-Reports and screenshots are under ignored `app/playwright-report/` and `app/test-results/`. [Validation notes](docs/VALIDATION.md) record the actual executed results and limitations. Run `npm run format` inside `app/` to format authored code.
-
-## Deployment
-
-For Netlify, follow [the deployment guide](docs/NETLIFY.md). The root
-`netlify.toml` builds `app/` with the Next.js adapter. Netlify Database and
-Netlify Blobs provide persistent records and uploads.
-
-### Node.js or Docker
-
-Use a long-lived Node 24 host with persistent local storage, HTTPS at a reverse proxy, a stable authentication secret, restricted filesystem permissions and regular off-machine backups. Mount the **whole data directory**, including SQLite WAL files and uploads. Do not put writable SQLite/uploads on an ephemeral serverless filesystem. Start with one host; multi-host operation requires a different storage strategy and load validation.
-
-The included Docker configuration uses a non-root Node 24 runtime and named persistent data volume:
-
-```powershell
-# Run setup first, then set deployment values in app/.env.
-docker compose up --build -d
+```bash
+npm run test:e2e
 ```
 
-Startup copies the source DB only for an empty volume, checks the secret, backs up and migrates, then starts Next.js. Configure HTTPS in front of the container. Docker execution is not claimed tested unless recorded in the validation notes. For manual Node deployment, run setup/migrations before `npm start`.
+## Application Access
 
-Before institutional use, test the real identity/email providers, backup restoration and expected load; publish the institutionâ€™s privacy/retention/contact policies; review the pinned auth beta and dependency overrides. This deliverable does not claim completed production operations.
+The application includes Student, Organizer, and Administrator workspaces. Evaluation credentials are provided separately to authorized reviewers. New students may also create an account through the sign-up page.
 
-## Structure
+## License
 
-`app/src/app/` contains pages and handlers; `components/` shared UI; `lib/` auth, validation, authorization, queries and services. `app/prisma/`, `scripts/` and `tests/` contain migrations, setup/operator tools and verification. `references/` retains original supplied materials. The incomplete legacy `frontend/` and `backend/` are preserved. Their original documentation is [LEGACY_README.md](docs/LEGACY_README.md); its MongoDB/Vite instructions do not describe the new application. The old root demo is available as `npm run legacy:demo`.
-
+See the [LICENSE](LICENSE) file for licensing information.
