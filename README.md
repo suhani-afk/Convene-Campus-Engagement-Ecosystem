@@ -1,4 +1,4 @@
-# Convene — Campus Engagement Platform
+﻿# Convene: Campus Engagement Ecosystem
 
 Next.js 16 App Router, React, TypeScript, Tailwind, Prisma 7, SQLite and Auth.js. The interface follows the supplied Stitch designs, including wine `#6F2B46`, Playfair Display/Inter, warm paper surfaces and editorial layouts.
 
@@ -98,7 +98,7 @@ npm run db:migrate
 npm run db:inspect
 ```
 
-The runner uses `prisma/migrations/` SQL and `_prisma_migrations` checksums, backs up before pending migrations, and never resets or blindly pushes a schema. `db:inspect` checks ID values before repairing Prisma’s nullable interpretation of the source `TEXT PRIMARY KEY` columns. Review introspection changes. Never run `prisma migrate reset` against these databases.
+The runner uses `prisma/migrations/` SQL and `_prisma_migrations` checksums, backs up before pending migrations, and never resets or blindly pushes a schema. `db:inspect` checks ID values before repairing Prismaâ€™s nullable interpretation of the source `TEXT PRIMARY KEY` columns. Review introspection changes. Never run `prisma migrate reset` against these databases.
 
 Connections enforce foreign keys and busy timeouts; the working DB uses WAL. Multi-step writes use `BEGIN IMMEDIATE` and bounded retries. Database capacity/attendance triggers and existing unique constraints provide additional guards. New QR credentials use 256 random bits; a hash is used for lookup, while the owned credential remains available for QR retrieval. Treat the database, backups and tickets as sensitive. Source timestamps without offsets are interpreted as IST; new event times are normalized to UTC.
 
@@ -135,8 +135,9 @@ docker compose up --build -d
 
 Startup copies the source DB only for an empty volume, checks the secret, backs up and migrates, then starts Next.js. Configure HTTPS in front of the container. Docker execution is not claimed tested unless recorded in the validation notes. For manual Node deployment, run setup/migrations before `npm start`.
 
-Before institutional use, test the real identity/email providers, backup restoration and expected load; publish the institution’s privacy/retention/contact policies; review the pinned auth beta and dependency overrides. This deliverable does not claim completed production operations.
+Before institutional use, test the real identity/email providers, backup restoration and expected load; publish the institutionâ€™s privacy/retention/contact policies; review the pinned auth beta and dependency overrides. This deliverable does not claim completed production operations.
 
 ## Structure
 
 `app/src/app/` contains pages and handlers; `components/` shared UI; `lib/` auth, validation, authorization, queries and services. `app/prisma/`, `scripts/` and `tests/` contain migrations, setup/operator tools and verification. `references/` retains original supplied materials. The incomplete legacy `frontend/` and `backend/` are preserved. Their original documentation is [LEGACY_README.md](docs/LEGACY_README.md); its MongoDB/Vite instructions do not describe the new application. The old root demo is available as `npm run legacy:demo`.
+
