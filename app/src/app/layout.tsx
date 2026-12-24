@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import "./globals.css";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: {
-    default: "Convene — Your campus, connected",
-    template: "%s · Convene",
+    default: "Convene: Campus Engagement Ecosystem",
+    template: "%s Â· Convene",
   },
   description:
     "Discover your campus. Find events, meet your community, and make your time here matter.",
@@ -25,3 +25,4 @@ export default function RootLayout({
     </html>
   );
 }
+
