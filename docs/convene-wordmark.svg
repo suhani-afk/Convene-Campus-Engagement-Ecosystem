@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="96" viewBox="0 0 360 96" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="60" viewBox="0 0 250 60" role="img" aria-labelledby="title description">
   <title id="title">Convene.</title>
   <desc id="description">The Convene wordmark in burgundy with a gold full stop.</desc>
-  <rect width="360" height="96" fill="#ffffff"/>
-  <text x="18" y="65" fill="#7E2948" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="400">Convene<tspan fill="#D5A84B">.</tspan></text>
+  <rect width="250" height="60" fill="#ffffff"/>
+  <text x="2" y="47" fill="#7E2948" font-family="Georgia, 'Times New Roman', serif" font-size="43" font-weight="400">Convene<tspan fill="#D5A84B">.</tspan></text>
 </svg>

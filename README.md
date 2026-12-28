@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/convene-wordmark.svg" alt="Convene." width="270" />
+<img src="docs/convene-wordmark.svg" alt="Convene." width="250" />
 
 ### Make campus happen. Keep the journey.
 
