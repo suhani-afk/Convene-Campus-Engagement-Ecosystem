@@ -36,7 +36,9 @@ A shareable record of life beyond academics. Category stamps open into detailed 
 
 Campus growth becomes visual without reducing it to a score. Leaves represent attendance, flowers represent contributions and fruit marks achievements. Each botanical branch maps to a campus experience category.
 
-<img src="docs/screenshots/grove.png" alt="Convene Grove visualizing experience categories as a flourishing tree" width="100%" />
+<p align="center">
+  <img src="docs/screenshots/grove.png" alt="Convene Grove visualizing experience categories as a flourishing tree" width="76%" />
+</p>
 
 ### A journey with a next step
 
