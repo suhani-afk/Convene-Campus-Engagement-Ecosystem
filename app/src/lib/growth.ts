@@ -261,7 +261,7 @@ export async function feedbackContexts(actor: Actor) {
     await getActor(db, actor.authId, actor.version);
     const contexts = await all(
       db,
-      "SELECT DISTINCT e.id,e.title FROM attendance a JOIN tickets t ON t.id=a.ticket_id JOIN registrations r ON r.id=t.registration_id JOIN events e ON e.id=r.event_id WHERE r.user_id=? ORDER BY e.starts_at DESC LIMIT 10",
+      "SELECT DISTINCT e.id,e.title,e.starts_at FROM attendance a JOIN tickets t ON t.id=a.ticket_id JOIN registrations r ON r.id=t.registration_id JOIN events e ON e.id=r.event_id WHERE r.user_id=? ORDER BY e.starts_at DESC LIMIT 10",
       actor.profileId,
     );
     const result: {
