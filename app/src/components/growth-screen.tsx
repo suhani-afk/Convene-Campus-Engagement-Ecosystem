@@ -330,7 +330,7 @@ export async function GrowthScreen({
       attended = await read((db) =>
         db
           .prepare(
-            "SELECT DISTINCT e.id,e.title FROM events e JOIN registrations r ON r.event_id=e.id JOIN tickets t ON t.registration_id=r.id JOIN attendance a ON a.ticket_id=t.id WHERE r.user_id=? ORDER BY e.starts_at DESC LIMIT 100",
+            "SELECT DISTINCT e.id,e.title,e.starts_at FROM events e JOIN registrations r ON r.event_id=e.id JOIN tickets t ON t.registration_id=r.id JOIN attendance a ON a.ticket_id=t.id WHERE r.user_id=? ORDER BY e.starts_at DESC LIMIT 100",
           )
           .all(actor.profileId),
       ),
