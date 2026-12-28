@@ -1,190 +1,249 @@
-﻿# Convene: Campus Engagement Ecosystem
+<div align="center">
 
-Convene is a unified campus engagement platform that helps students discover opportunities, participate in activities, document achievements, and build a meaningful record of life beyond academics.
+# Convene.
 
-It brings events, volunteering, workshops, projects, skills, feedback, and student journeys into one connected ecosystem.
+### Make campus happen. Keep the journey.
 
-## Live Application
+Discover campus opportunities, take part, build projects, track your skills,<br />
+and turn everything you do beyond academics into a portfolio you can share.
 
-Explore Convene at **[convene-make-campus-happen.netlify.app](https://convene-make-campus-happen.netlify.app)**.
+# Convene: Campus Engagement Ecosystem
 
-## Why Convene?
+<p><a href="https://convene-make-campus-happen.netlify.app"><img alt="Try Convene" src="https://img.shields.io/badge/Try%20Convene-Live-7E2948?style=for-the-badge" /></a></p>
 
-Campus opportunities are often scattered across clubs, departments, social media, and informal groups. Students may miss relevant experiences, while their participation and contributions remain difficult to track.
+<p>
+  <a href="https://github.com/suhani-afk/Convene-Campus-Engagement-Ecosystem/actions"><img alt="CI" src="https://github.com/suhani-afk/Convene-Campus-Engagement-Ecosystem/actions/workflows/node.yml/badge.svg" /></a>
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-111111?logo=next.js" />
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white" />
+  <img alt="PostgreSQL and SQLite" src="https://img.shields.io/badge/Database-PostgreSQL%20%7C%20SQLite-7E2948" />
+</p>
 
-Convene addresses this through:
+<p>
+  <img alt="Experience Passport" src="https://img.shields.io/badge/Experience-Passport-EBD7DD" />
+  <img alt="Growing Grove" src="https://img.shields.io/badge/Your-Grove-A9C4A0" />
+  <img alt="Explainable recommendations" src="https://img.shields.io/badge/Recommendations-Explainable-E9C46A" />
+  <img alt="Student portfolio" src="https://img.shields.io/badge/Portfolio-Shareable-C9B8D9" />
+</p>
 
-- One place to discover campus opportunities
-- Verified records of participation and contribution
-- A visual journey of student growth
-- Personalized and explainable recommendations
-- Tools for students, organizers, and administrators
+<a href="https://convene-make-campus-happen.netlify.app"><img src="app/public/design/discover_events-0.webp" alt="Discover events with CONVENE" width="100%" /></a>
 
-The name **Convene** means *to bring people together*, reflecting the platform’s purpose of connecting students, communities, opportunities, and experiences.
+**[Try it live](https://convene-make-campus-happen.netlify.app)** Ã‚Â· [Why CONVENE?](#-why-convene) Ã‚Â· [Features](#-features) Ã‚Â· [Screenshots](#-inside-convene) Ã‚Â· [How it works](#-how-it-works) Ã‚Â· [Run locally](#-run-it-locally)
 
-## Core Features
+</div>
 
-### Event Discovery
+---
 
-Browse and filter campus events across technology, sports, creativity, culture, research, volunteering, entrepreneurship, and other areas.
+## Why CONVENE?
 
-### Registration and Tickets
+Campus life happens everywhere: clubs, departments, workshops, competitions, volunteer groups and student projects. Opportunities are scattered, and valuable experiences are often forgotten once an event ends.
 
-Register for events, manage participation, receive digital tickets, and support attendance verification through QR-based workflows.
+CONVENE connects the full journey.
 
-### Experience Passport
+```mermaid
+flowchart LR
+    A[Discover] --> B[Participate]
+    B --> C[Contribute and learn]
+    C --> D[Build verified experience]
+    D --> E[Grow your Passport and Grove]
+    E --> F[Find the next step]
+```
 
-A digital record of a student’s campus journey, including:
+The name **Convene** means *to bring people together*. The platform connects students, organizers, opportunities, experiences and campus communities.
 
-- Events and workshops attended
-- Volunteer contributions
-- Projects and responsibilities
-- Skills practised
-- Achievements and milestones
-- Verified and self-reported experiences
+---
 
-The passport uses category stamps and detailed entries to create a portfolio-style experience record.
+## Ã¢Å“Â¨ Features
 
-### Your Grove
+| | |
+|---|---|
+| **Ã°Å¸â€Å½ Discover and participate** | Explore campus events, search by category, register, access tickets and keep commitments in one calendar. |
+| **Ã°Å¸â€ºâ€š Experience Passport** | Record events, volunteering, projects, skills and achievements. Collect category stamps and open each one to see the experience behind it. |
+| **Ã°Å¸Å’Â³ Your Grove** | Watch a personal tree grow. Roots show goals, branches show experience areas, leaves show participation, flowers show learning and fruit shows achievement. |
+| **Ã°Å¸Â§Â­ Journey Roadmap** | Follow flexible visual paths from a first experience to practice, projects and showcases. Change direction at any time. |
+| **Ã¢Å“Â¨ Explainable recommendations** | Find opportunities using interests, goals, skills, history and availability, with a clear reason for every suggestion. |
+| **Ã°Å¸Â¤Â Opportunities and projects** | Apply for roles, continue collaboration after events, track contributions and publish selected work. |
+| **Ã°Å¸Ââ€  Recognition and feedback** | Receive structured feedback and join transparent leaderboards based on verified contribution. |
+| **Ã°Å¸ÂÂ« Connected workspaces** | Dedicated tools for students, organizers and administrators. |
 
-A visual representation of student growth:
+---
 
-- **Roots** represent interests and goals
-- **Branches** represent experience categories
-- **Leaves** represent participation
-- **Flowers** represent learning milestones
-- **Fruits** represent achievements and contributions
+## What makes CONVENE different?
 
-Every visual element connects to the experience that produced it.
+| Typical event platform | CONVENE |
+|---|---|
+| Stops after registration | Follows the journey from discovery to contribution |
+| Records attendance | Builds a detailed Experience Passport |
+| Shows an activity list | Turns experiences into a growing visual Grove |
+| Recommends popular events | Explains why each opportunity may fit |
+| Lets projects end with an event | Supports continued collaboration and showcases |
+| Forgets participation over time | Creates a portfolio students can share |
+| Treats attendance as proof of skill | Keeps attendance, contribution and skill evidence distinct |
 
-### Journey Roadmap
+---
 
-A flexible, progression-based roadmap that suggests possible next steps, such as:
+## Ã°Å¸â€ºâ€š From participation to portfolio
 
-> Workshop → Practice → Project → Showcase
+```mermaid
+flowchart TD
+    A[Campus experience] --> B{How was it recorded?}
+    B -->|Added by student| C[Self-reported]
+    B -->|Platform attendance| D[Attendance confirmed]
+    B -->|Reviewed contribution| E[Verified contribution]
+    C --> F[Experience Passport]
+    D --> F
+    E --> F
+    F --> G[Shareable portfolio]
+    F --> H[Your Grove]
+    F --> I[Journey recommendations]
+```
 
-Students can explore pathways, complete milestones, change direction, or pursue multiple interests.
+A Passport entry can include the studentÃ¢â‚¬â„¢s role, responsibilities, contributions, skills practised, outcomes, achievements, reflections, supporting links and verification status.
 
-### Personalized Recommendations
+---
 
-Convene recommends suitable events, workshops, projects, and volunteering opportunities using selected interests, skills, previous participation, preferred roles, availability, goals, and feedback.
+## Ã°Å¸â€œÂ¸ Inside CONVENE
 
-Each recommendation includes a clear reason instead of functioning as a black box.
+| Discover campus opportunities | Student dashboard |
+|---|---|
+| ![Discover events](app/public/design/discover_events-0.webp) | ![Student dashboard](app/public/design/student_dashboard-0.webp) |
+| **Event details** | **My events and tickets** |
+| ![Event details](app/public/design/event_details-0.webp) | ![My events](app/public/design/my_events-0.webp) |
+| **Digital ticket** | **Organizer workspace** |
+| ![Digital ticket](app/public/design/registration_ticket-0.webp) | ![Organizer workspace](app/public/design/organizer_overview-0.webp) |
+| **Registration management** | **Event analytics** |
+| ![Registration management](app/public/design/registration_management-0.webp) | ![Event analytics](app/public/design/event_analytics-0.webp) |
+| **Team permissions** | **Administrator workspace** |
+| ![Team permissions](app/public/design/team_permissions-0.webp) | ![Administrator workspace](app/public/design/system_administration-0.webp) |
 
-### Opportunity Board
+---
 
-Discover and apply for community volunteering, event volunteering, technical and creative roles, project contributions, competition teams, and short-term campus responsibilities.
-
-### Projects and Showcase
-
-Students can continue working together after an event, document individual contributions, manage milestones, and publish selected work to a campus-wide project showcase.
-
-### Calendar
-
-A private calendar combines registered events, saved opportunities, application deadlines, volunteer commitments, and project milestones. Month and list views help students plan their participation and identify scheduling conflicts.
-
-### Leaderboards
-
-Campus and overall leaderboards recognize verified participation, meaningful contributions, and achievements through transparent scoring.
-
-### Structured Feedback
-
-Eligible peers and organizers can provide feedback connected to a shared event, opportunity, or project. Students control which endorsements appear in their public portfolio.
-
-## Experience Categories
+## Ã°Å¸Å’Â± Experience categories
 
 | Category | Focus |
 |---|---|
-| Tech Playground | Technology and engineering |
-| Sports Arena | Sports and fitness |
-| Creative Corner | Art, design, writing and photography |
-| Centre Stage | Performing arts |
-| Debate & Dialogue | Debate, communication and leadership |
-| Volunteer Circle | Community and social volunteering |
-| Behind the Scenes | Event volunteering and production |
-| Workshop Junction | Workshops and learning |
-| Startup Street | Entrepreneurship and business |
-| Research Radar | Research and science |
-| Campus Connect | Networking and peer activities |
-| Culture Carnival | Cultural and campus celebrations |
+| **Tech Playground** | Technology and engineering |
+| **Sports Arena** | Sports and fitness |
+| **Creative Corner** | Art, design, writing and photography |
+| **Centre Stage** | Performing arts |
+| **Debate & Dialogue** | Communication and leadership |
+| **Volunteer Circle** | Community and social volunteering |
+| **Event Crew** | Event volunteering and production |
+| **Workshop Junction** | Workshops and learning |
+| **Startup Street** | Entrepreneurship and business |
+| **Research Radar** | Research and science |
+| **Campus Connect** | Networking and peer activities |
+| **Culture Carnival** | Cultural and campus celebrations |
 
-## User Workspaces
+---
 
-### Student Workspace
+## Ã°Å¸Â§Â  How it works
 
-Students can discover opportunities, register for events, manage tickets, build their Passport, view their Grove, follow journey pathways, and create a shareable portfolio.
+```mermaid
+flowchart LR
+    UI[Next.js and React interface]
+    AUTH[Authentication and roles]
+    EVENTS[Events and registrations]
+    JOURNEY[Passport, Grove and journeys]
+    REC[Recommendation scoring]
+    PROJECTS[Projects and opportunities]
+    DB[(PostgreSQL or SQLite)]
+    MEDIA[(Posters and uploads)]
+    UI --> AUTH --> DB
+    UI --> EVENTS --> DB
+    UI --> JOURNEY --> DB
+    UI --> REC --> DB
+    UI --> PROJECTS --> DB
+    EVENTS --> MEDIA
+```
 
-### Organizer Workspace
+Recommendations use structured application data and configurable scoring. They do not require an external AI service, embeddings or a vector database.
 
-Organizers can create events, manage registrations, verify attendance, coordinate teams, publish opportunities, and review participation.
+---
 
-### Administrator Workspace
+## Ã°Å¸Â§Â° Technology
 
-Administrators can manage campuses, users, moderation, categories, permissions, platform activity, and verified records.
+Next.js 16 Ã‚Â· React 19 Ã‚Â· TypeScript 5.9 Ã‚Â· Tailwind CSS 4 Ã‚Â· Auth.js 5 Ã‚Â· Prisma 7 Ã‚Â· PostgreSQL Ã‚Â· SQLite Ã‚Â· Zod Ã‚Â· Recharts Ã‚Â· Sharp Ã‚Â· Playwright
 
-## Technology Stack
+---
 
-- **Frontend:** Next.js, React, TypeScript, and Tailwind CSS
-- **Backend:** Next.js server routes and server actions
-- **Authentication:** Auth.js
-- **Database:** Prisma with SQLite and PostgreSQL support
-- **Validation:** Zod
-- **Testing:** Vitest and Playwright
-- **Media processing:** Sharp
-- **Password hashing:** Argon2
+## Ã°Å¸Å¡â‚¬ Run it locally
 
-## Local Development
-
-### Requirements
-
-- Node.js 24 LTS
-- npm
-
-### Setup
+**Requirements:** Node.js 24 and npm.
 
 ```bash
 git clone https://github.com/suhani-afk/Convene-Campus-Engagement-Ecosystem.git
-cd convene
+cd Convene-Campus-Engagement-Ecosystem
+npm install
 npm run setup
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Copy the example environment configuration before starting:
-
 ```bash
 cp app/.env.example app/.env
 ```
 
-Update the local environment values as required.
+### Useful commands
 
-## Testing
+```bash
+npm run dev          # Start the development server
+npm run build        # Create a production build
+npm test             # Run the test suite
+npm run typecheck    # Check TypeScript
+npm run test:browser # Run browser journeys
+```
 
-Run the automated test suite:
+---
+
+## Ã°Å¸â€”â€šÃ¯Â¸Â Project layout
+
+```text
+app/
+  src/               Pages, components and feature logic
+  prisma/            Schema and SQLite migrations
+  netlify/database/  PostgreSQL migrations
+  public/            Interface visuals and event artwork
+  scripts/           Setup, migration and data utilities
+  tests/             Application tests
+docs/                Architecture and design references
+references/          Preserved source material
+```
+
+---
+
+## Ã°Å¸Â§Âª Testing
 
 ```bash
 npm test
-```
-
-Create a production build:
-
-```bash
+npm run typecheck
 npm run build
+npm run test:browser
 ```
 
-Run browser-based tests:
+The suite covers authentication and roles, registrations and tickets, capacity handling, Passport verification, Grove progression, recommendations, project permissions, feedback, calendar behaviour, leaderboards and migrations.
 
-```bash
-npm run test:e2e
-```
+---
 
-## Application Access
+## Ã°Å¸â€œÂ Current scope
 
-The application includes Student, Organizer, and Administrator workspaces. Evaluation credentials are provided separately to authorized reviewers. New students may also create an account through the sign-up page.
+- Recommendations are rule-based and explainable.
+- Attendance records participation but does not automatically prove skill mastery.
+- The project workspace supports focused collaboration rather than full project management.
+- Public showcases and portfolios depend on student-controlled visibility.
+- Evaluation accounts are supplied separately to authorized reviewers.
 
-## License
+---
 
-See the [LICENSE](LICENSE) file for licensing information.
+## Ã°Å¸â€œâ€ž License
 
+See [LICENSE](LICENSE) for licensing information.
 
+<div align="center">
+
+### Convene.
+
+**Find your people. Build your journey. Show what you did.**
+
+</div>
