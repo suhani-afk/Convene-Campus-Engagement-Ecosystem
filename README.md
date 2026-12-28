@@ -1,6 +1,6 @@
 <div align="center">
 
-# Convene.
+<img src="docs/convene-wordmark.svg" alt="Convene." width="270" />
 
 ### Make campus happen. Keep the journey.
 
@@ -12,13 +12,13 @@ competition and contribution into a verified story of skills and growth.
   <a href="#run-locally"><img alt="Run locally" src="https://img.shields.io/badge/Run-Locally-FAF6EE?style=for-the-badge&labelColor=D5A84B&color=FAF6EE" /></a>
 </p>
 
-<img src="docs/screenshots/journey.png" alt="Convene student journey with a growing experience tree and verified experience records" width="100%" />
-
 </div>
 
 ## Campus life deserves a record
 
 Students discover valuable experiences across clubs, departments and communities, but the story often disappears after the event ends. Convene connects the full journey: find an opportunity, take part, contribute, preserve evidence and discover a meaningful next step.
+
+<img src="docs/screenshots/explore.png" alt="Explore campus events in Convene" width="100%" />
 
 | Discover | Record | Grow |
 | --- | --- | --- |
@@ -42,6 +42,8 @@ Campus growth becomes visual without reducing it to a score. Leaves represent at
 
 Explainable recommendations use interests, goals, availability and past participation to suggest events, roles and projects. Flexible pathways connect learning to practice, contribution and showcase opportunities.
 
+<img src="docs/screenshots/journey.png" alt="Convene student journey with a growing experience tree and verified experience records" width="100%" />
+
 ```mermaid
 flowchart LR
     A[Discover] --> B[Join]
@@ -62,16 +64,23 @@ flowchart LR
 
 ## Inside Convene
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/explore.png" alt="Explore campus events" /><br /><b>Event discovery</b><br />Browse by category, campus and organization.</td>
-    <td width="50%"><img src="docs/screenshots/student-dashboard.png" alt="Personalized student dashboard" /><br /><b>Student dashboard</b><br />See recommendations, registrations and personal impact.</td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/organizer-analytics.png" alt="Organizer analytics workspace" /><br /><b>Organizer workspace</b><br />Create events, manage participants and understand attendance.</td>
-    <td width="50%"><img src="docs/screenshots/administrator-workspace.png" alt="Administrator platform overview" /><br /><b>Administrator workspace</b><br />Manage accounts, organizations, moderation and platform activity.</td>
-  </tr>
-</table>
+### Student dashboard
+
+Personal recommendations, recent registrations, schedule and participation impact in one clear view.
+
+<img src="docs/screenshots/student-dashboard.png" alt="Personalized Convene student dashboard" width="100%" />
+
+### Organizer workspace
+
+Create events, manage participants and understand registration, attendance and category trends.
+
+<img src="docs/screenshots/organizer-analytics.png" alt="Convene organizer analytics workspace" width="100%" />
+
+### Administrator workspace
+
+Manage accounts and organizations, moderate the platform and review important activity.
+
+<img src="docs/screenshots/administrator-workspace.png" alt="Convene administrator platform overview" width="100%" />
 
 ## One ecosystem, three views
 
